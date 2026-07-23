@@ -40,11 +40,6 @@ const TIMELINE_DATA = [
     },
     {
         year: "2025",
-        month: "April",
-        activity: "Elected as Senator of my batch"
-    },
-    {
-        year: "2025",
         month: "December",
         activity: "Participated in Inter-IIT Technical Meet 2025"
     },

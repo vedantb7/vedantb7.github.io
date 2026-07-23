@@ -16,21 +16,55 @@ const PROJECTS = [
     
     🚀 Features
     
-    🎯 DistilBERT-based message analysis
-    🔗 URL feature extraction and modeling
-    🧠 Multi-task classification pipeline
-    ⚡ Ensemble scoring for improved reliability
-    📊 Risk scoring with interpretable outputs
+    🎯 DistilBERT-based message analysis \n
+    🔗 URL feature extraction and modeling \n
+    🧠 Multi-task classification pipeline \n
+    ⚡ Ensemble scoring for improved reliability \n
+    📊 Risk scoring with interpretable outputs \n
     
-    📈 Results
+    📈 Results \n
     
-    Achieved ~75% accuracy
-    F1 Score ~0.76
-    Improved detection performance over single-modality approaches
+    Achieved ~75% accuracy \n
+    F1 Score ~0.76 \n
+    Improved detection performance over single-modality approaches 
     
     This system captures intent, manipulation patterns, and impersonation signals commonly found in phishing campaigns.`,
         link: "./project-detail.html?id=5",
         liveLink: "https://github.com/Naveen-Pal/Phishing-detector"
+    },
+    {
+        id: 8,
+        title: "ZeroVPN",
+        category: "Systems Programming",
+        year: "2026",
+        tags: ["C++", "Linux", "Networking", "Cybersecurity"],
+        thumbnail: "./assets/img/proj-8.png",
+        summary: "Custom VPN implementing encrypted tunneling, Linux TUN interfaces, and secure packet forwarding.",
+        description: `ZeroVPN is a VPN-like secure tunneling system built in C++ on Linux that enables encrypted communication through virtual TUN interfaces. It evolved from an application-layer encrypted tunnel into a complete system-level VPN supporting secure internet access, multi-client communication, and flexible traffic routing.
+
+🚀 Features
+
+🔒 End-to-end encrypted communication using libsodium \n
+🌐 Linux TUN interface integration \n
+📦 Raw IP packet forwarding \n
+🛰️ Dynamic VPN IP allocation \n
+🔀 Split tunneling and full tunneling \n
+👥 Multi-client architecture \n
+🌍 Internet & DNS routing through VPN \n
+📊 Traffic monitoring and connection statistics \n
+💻 Interactive CLI-based management \n
+⚙️ Automated setup and cleanup scripts \n
+
+📈 Highlights
+
+Implemented a complete VPN stack from scratch in C++
+Integrated Linux networking primitives including TUN devices and NAT
+Supported secure multi-client communication with encrypted packet forwarding
+Designed modular client-server architecture for extensibility and performance
+
+ZeroVPN combines systems programming, Linux networking, cryptography, and secure communication to demonstrate the core building blocks behind modern VPN technologies.`,
+        link: "./project-detail.html?id=8",
+        liveLink: "https://github.com/vedantb7/ZeroVPN"
     },
     {
         id: 7,
@@ -42,21 +76,21 @@ const PROJECTS = [
         summary: "Full-stack laundry management system with a custom B+ Tree indexing engine.",
         description: `FreshWash is a scalable laundry management platform built around a custom database engine and indexing system.
     
-    🚀 Features
+    🚀 Features \n
     
-    👥 Role-Based Access Control (RBAC)
-    🔌 REST API-driven architecture
-    📦 End-to-end laundry order management
-    🌳 Custom B+ Tree indexing engine
-    🔄 ACID-compliant transaction support
-    📝 Write-Ahead Logging (WAL)
-    ⚡ Horizontal sharding and optimized indexing
+    👥 Role-Based Access Control (RBAC) \n 
+    🔌 REST API-driven architecture \n
+    📦 End-to-end laundry order management \n
+    🌳 Custom B+ Tree indexing engine \n
+    🔄 ACID-compliant transaction support \n
+    📝 Write-Ahead Logging (WAL) \n
+    ⚡ Horizontal sharding and optimized indexing \n
     
-    📈 Highlights
+    📈 Highlights \n
     
-    Improved query efficiency through custom indexing
-    Implemented rollback and recovery mechanisms
-    Enabled scalable and concurrency-safe operations
+    Improved query efficiency through custom indexing \n
+    Implemented rollback and recovery mechanisms \n
+    Enabled scalable and concurrency-safe operations \n
     
     FreshWash combines full-stack application development with advanced database system concepts and storage engine design.`,
         link: "./project-detail.html?id=7",
