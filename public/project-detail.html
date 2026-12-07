@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex" />
+<title>Redirecting…</title>
+<script>
+  // Old links used project-detail.html?id=N. Send them to the new project pages.
+  var slugs = { 1: "urlx", 2: "kyt", 3: "passop", 4: "urtodo", 5: "phishingshield", 6: "trado", 7: "freshwash", 8: "zerovpn" };
+  var id = new URLSearchParams(location.search).get("id");
+  location.replace(slugs[id] ? "/projects/" + slugs[id] : "/projects");
+</script>
+</head>
+<body><p><a href="/projects">Go to projects</a></p></body>
+</html>

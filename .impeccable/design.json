@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T18:24:12.383201+00:00",
+  "title": "Design System: Vedant Bondekar",
+  "extensions": {
+    "colorMeta": {
+      "prussian-ground": {
+        "role": "neutral",
+        "displayName": "Prussian Ground",
+        "canonical": "oklch(21.8% 0.036 251)",
+        "tonalRamp": [
+          "oklch(15% 0.015 251)",
+          "oklch(26% 0.020 251)",
+          "oklch(38% 0.025 251)",
+          "oklch(49% 0.031 251)",
+          "oklch(61% 0.035 251)",
+          "oklch(72% 0.030 251)",
+          "oklch(84% 0.025 251)",
+          "oklch(95% 0.019 251)"
+        ]
+      },
+      "prussian-raise": {
+        "role": "neutral",
+        "displayName": "Prussian Raise",
+        "canonical": "oklch(24.8% 0.045 253)",
+        "tonalRamp": [
+          "oklch(15% 0.019 253)",
+          "oklch(26% 0.025 253)",
+          "oklch(38% 0.032 253)",
+          "oklch(49% 0.038 253)",
+          "oklch(61% 0.044 253)",
+          "oklch(72% 0.038 253)",
+          "oklch(84% 0.031 253)",
+          "oklch(95% 0.024 253)"
+        ]
+      },
+      "chalk-ink": {
+        "role": "neutral",
+        "displayName": "Chalk Ink",
+        "canonical": "oklch(91.9% 0.022 246)",
+        "tonalRamp": [
+          "oklch(15% 0.009 246)",
+          "oklch(26% 0.012 246)",
+          "oklch(38% 0.015 246)",
+          "oklch(49% 0.019 246)",
+          "oklch(61% 0.021 246)",
+          "oklch(72% 0.018 246)",
+          "oklch(84% 0.015 246)",
+          "oklch(95% 0.012 246)"
+        ]
+      },
+      "chalk-ink-soft": {
+        "role": "neutral",
+        "displayName": "Chalk Ink Soft",
+        "canonical": "oklch(78.7% 0.034 248)",
+        "tonalRamp": [
+          "oklch(15% 0.014 248)",
+          "oklch(26% 0.019 248)",
+          "oklch(38% 0.024 248)",
+          "oklch(49% 0.029 248)",
+          "oklch(61% 0.034 248)",
+          "oklch(72% 0.029 248)",
+          "oklch(84% 0.024 248)",
+          "oklch(95% 0.019 248)"
+        ]
+      },
+      "contour-line": {
+        "role": "neutral",
+        "displayName": "Contour Line",
+        "canonical": "oklch(36.4% 0.065 251)",
+        "tonalRamp": [
+          "oklch(15% 0.027 251)",
+          "oklch(26% 0.037 251)",
+          "oklch(38% 0.046 251)",
+          "oklch(49% 0.056 251)",
+          "oklch(61% 0.064 251)",
+          "oklch(72% 0.055 251)",
+          "oklch(84% 0.045 251)",
+          "oklch(95% 0.035 251)"
+        ]
+      },
+      "contour-index": {
+        "role": "neutral",
+        "displayName": "Contour Index",
+        "canonical": "oklch(43.5% 0.075 249)",
+        "tonalRamp": [
+          "oklch(15% 0.031 249)",
+          "oklch(26% 0.043 249)",
+          "oklch(38% 0.054 249)",
+          "oklch(49% 0.065 249)",
+          "oklch(61% 0.075 249)",
+          "oklch(72% 0.064 249)",
+          "oklch(84% 0.052 249)",
+          "oklch(95% 0.041 249)"
+        ]
+      },
+      "survey-yellow": {
+        "role": "primary",
+        "displayName": "Survey Yellow",
+        "canonical": "oklch(79.8% 0.135 82)",
+        "tonalRamp": [
+          "oklch(15% 0.056 82)",
+          "oklch(26% 0.076 82)",
+          "oklch(38% 0.096 82)",
+          "oklch(49% 0.116 82)",
+          "oklch(61% 0.134 82)",
+          "oklch(72% 0.114 82)",
+          "oklch(84% 0.094 82)",
+          "oklch(95% 0.074 82)"
+        ]
+      },
+      "paper-ground": {
+        "role": "neutral",
+        "displayName": "Paper Ground (light)",
+        "canonical": "oklch(95.9% 0.008 242)",
+        "tonalRamp": [
+          "oklch(15% 0.003 242)",
+          "oklch(26% 0.004 242)",
+          "oklch(38% 0.005 242)",
+          "oklch(49% 0.007 242)",
+          "oklch(61% 0.008 242)",
+          "oklch(72% 0.006 242)",
+          "oklch(84% 0.005 242)",
+          "oklch(95% 0.004 242)"
+        ]
+      },
+      "paper-raise": {
+        "role": "neutral",
+        "displayName": "Paper Raise (light)",
+        "canonical": "oklch(93.3% 0.011 244)",
+        "tonalRamp": [
+          "oklch(15% 0.005 244)",
+          "oklch(26% 0.006 244)",
+          "oklch(38% 0.008 244)",
+          "oklch(49% 0.010 244)",
+          "oklch(61% 0.011 244)",
+          "oklch(72% 0.009 244)",
+          "oklch(84% 0.008 244)",
+          "oklch(95% 0.006 244)"
+        ]
+      },
+      "prussian-ink": {
+        "role": "neutral",
+        "displayName": "Prussian Ink (light)",
+        "canonical": "oklch(27.9% 0.058 250)",
+        "tonalRamp": [
+          "oklch(15% 0.024 250)",
+          "oklch(26% 0.033 250)",
+          "oklch(38% 0.042 250)",
+          "oklch(49% 0.050 250)",
+          "oklch(61% 0.058 250)",
+          "oklch(72% 0.049 250)",
+          "oklch(84% 0.040 250)",
+          "oklch(95% 0.032 250)"
+        ]
+      },
+      "prussian-ink-soft": {
+        "role": "neutral",
+        "displayName": "Prussian Ink Soft (light)",
+        "canonical": "oklch(44.5% 0.054 251)",
+        "tonalRamp": [
+          "oklch(15% 0.022 251)",
+          "oklch(26% 0.030 251)",
+          "oklch(38% 0.038 251)",
+          "oklch(49% 0.047 251)",
+          "oklch(61% 0.054 251)",
+          "oklch(72% 0.046 251)",
+          "oklch(84% 0.037 251)",
+          "oklch(95% 0.029 251)"
+        ]
+      },
+      "paper-contour-line": {
+        "role": "neutral",
+        "displayName": "Paper Contour Line (light)",
+        "canonical": "oklch(85.6% 0.026 244)",
+        "tonalRamp": [
+          "oklch(15% 0.011 244)",
+          "oklch(26% 0.015 244)",
+          "oklch(38% 0.019 244)",
+          "oklch(49% 0.022 244)",
+          "oklch(61% 0.026 244)",
+          "oklch(72% 0.022 244)",
+          "oklch(84% 0.018 244)",
+          "oklch(95% 0.014 244)"
+        ]
+      },
+      "paper-contour-index": {
+        "role": "neutral",
+        "displayName": "Paper Contour Index (light)",
+        "canonical": "oklch(79.4% 0.036 244)",
+        "tonalRamp": [
+          "oklch(15% 0.015 244)",
+          "oklch(26% 0.020 244)",
+          "oklch(38% 0.026 244)",
+          "oklch(49% 0.031 244)",
+          "oklch(61% 0.036 244)",
+          "oklch(72% 0.030 244)",
+          "oklch(84% 0.025 244)",
+          "oklch(95% 0.020 244)"
+        ]
+      },
+      "ochre-accent": {
+        "role": "primary",
+        "displayName": "Darkened Ochre (light accent)",
+        "canonical": "oklch(50.9% 0.103 71)",
+        "tonalRamp": [
+          "oklch(15% 0.043 71)",
+          "oklch(26% 0.058 71)",
+          "oklch(38% 0.073 71)",
+          "oklch(49% 0.088 71)",
+          "oklch(61% 0.102 71)",
+          "oklch(72% 0.086 71)",
+          "oklch(84% 0.071 71)",
+          "oklch(95% 0.056 71)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name, page titles, contact email. Expanded 125%."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Home section titles. Expanded 125%."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Plate titles, group heads, detail subsection heads. Expanded 125%."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy at normal width, max 64ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Figure references, dates, buttons, VB mark. Expanded 125%, sentence case."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions (buttons 0.3s, plate duotone 0.7s, theme 0.4s)."
+      },
+      {
+        "name": "scroll-scrub",
+        "value": "GSAP ScrollTrigger scrub 0.6-0.8",
+        "purpose": "Hero assembly explode (pinned +130%), traverse line, station markers, plate column parallax; reverses with scroll."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis lerp 0.09, anchor scroll 1.2s offset -72px",
+        "purpose": "Shares GSAP ticker; disabled under reduced motion."
+      },
+      {
+        "name": "view-transition",
+        "value": "0.35s",
+        "purpose": "Plate image to project page."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transitions 0.01ms; assembly pre-exploded; contours static",
+        "purpose": "Finished drawing, no movement."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "container",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Survey-yellow filled action; one per view at most.",
+      "html": "<button class=\"ds-btn ds-btn-accent\">See the work</button>",
+      "css": ":host{--bg:#0d1b2a;--bg-raise:#112236;--ink:#d9e6f2;--ink-soft:#a9bccf;--contour:#22405f;--contour-strong:#2e5479;--accent:#e8b44a;--accent-ink:#0d1b2a;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;color:var(--ink);} .ds-btn{display:inline-flex;align-items:center;gap:.6em;border:1px solid var(--ink);border-radius:0;padding:.7em 1.3em;font-stretch:125%;font-weight:500;font-size:.95rem;color:var(--ink);background:transparent;cursor:pointer;text-decoration:none;transition:background-color .3s var(--ease-out-expo),color .3s var(--ease-out-expo),border-color .3s;} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;} .ds-btn-accent{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);} .ds-btn-accent:hover{background:transparent;color:var(--accent);}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Square ink-outlined secondary action; inverts to an ink fill on hover.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Explore all 8 projects</a>",
+      "css": ":host{--bg:#0d1b2a;--bg-raise:#112236;--ink:#d9e6f2;--ink-soft:#a9bccf;--contour:#22405f;--contour-strong:#2e5479;--accent:#e8b44a;--accent-ink:#0d1b2a;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;color:var(--ink);} .ds-btn{display:inline-flex;align-items:center;gap:.6em;border:1px solid var(--ink);border-radius:0;padding:.7em 1.3em;font-stretch:125%;font-weight:500;font-size:.95rem;color:var(--ink);background:transparent;cursor:pointer;text-decoration:none;transition:background-color .3s var(--ease-out-expo),color .3s var(--ease-out-expo),border-color .3s;} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;} .ds-btn:hover{background:var(--ink);color:var(--bg);}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill filter; accent fill when pressed.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Security</button><button class=\"ds-chip\" aria-pressed=\"false\">Web</button></div>",
+      "css": ":host{--bg:#0d1b2a;--bg-raise:#112236;--ink:#d9e6f2;--ink-soft:#a9bccf;--contour:#22405f;--contour-strong:#2e5479;--accent:#e8b44a;--accent-ink:#0d1b2a;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;color:var(--ink);} .ds-row{display:flex;gap:8px;flex-wrap:wrap;} .ds-chip{display:inline-flex;align-items:center;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:999px;padding:.25em .8em;font-size:.875rem;line-height:1.3;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;transition:border-color .25s,background-color .25s,color .25s;} .ds-chip:hover{border-color:var(--accent);} .ds-chip[aria-pressed=\"true\"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);} .ds-chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "64px bar: VB lettering mark, section links, round theme toggle.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-mark\" href=\"#\">VB</a><div class=\"ds-links\"><a href=\"#\">Work</a><a href=\"#\">About</a><a href=\"#\">Journey</a><a href=\"#\">Contact</a><a href=\"#\" class=\"ds-on\">All projects</a><button class=\"ds-toggle\" aria-label=\"Switch to light theme\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z\"/></svg></button></div></nav>",
+      "css": ":host{--bg:#0d1b2a;--bg-raise:#112236;--ink:#d9e6f2;--ink-soft:#a9bccf;--contour:#22405f;--contour-strong:#2e5479;--accent:#e8b44a;--accent-ink:#0d1b2a;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;color:var(--ink);} .ds-nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 40px;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);} .ds-mark{font-stretch:125%;font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none;} .ds-links{display:flex;align-items:center;gap:24px;} .ds-links a{font-size:.95rem;color:var(--ink);text-decoration:none;text-underline-offset:.22em;text-decoration-color:var(--accent);} .ds-links a:hover,.ds-links a.ds-on{text-decoration:underline;text-decoration-thickness:1px;} .ds-toggle{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;color:var(--ink);cursor:pointer;transition:border-color .3s;} .ds-toggle:hover{border-color:var(--accent);} .ds-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}"
+    },
+    {
+      "name": "Figure Plate",
+      "kind": "card",
+      "refersTo": "figure-plate",
+      "description": "Project as a framed figure: registration ticks, duotone image that returns to colour on hover/focus, accent leader from the corner tick to the Fig. reference.",
+      "html": "<a class=\"ds-plate\" href=\"#\"><div class=\"ds-frame\"><div class=\"ds-tone\"><div class=\"ds-img\"></div></div></div><div class=\"ds-cap\"><span class=\"ds-l1\"></span><span class=\"ds-l2\"></span><span class=\"ds-dot\"></span><h3>ZeroVPN</h3><span class=\"ds-fig\">Fig. 2b</span></div><p class=\"ds-sum\">A peer-to-peer VPN in C++ over TUN interfaces.</p></a>",
+      "css": ":host{--bg:#0d1b2a;--bg-raise:#112236;--ink:#d9e6f2;--ink-soft:#a9bccf;--contour:#22405f;--contour-strong:#2e5479;--accent:#e8b44a;--accent-ink:#0d1b2a;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;color:var(--ink);} .ds-plate{display:block;max-width:420px;color:var(--ink);text-decoration:none;} .ds-frame{position:relative;border:1px solid var(--ink);padding:10px;transition:border-color .5s;} .ds-frame::before,.ds-frame::after{content:'';position:absolute;width:14px;height:14px;} .ds-frame::before{top:-6px;left:-6px;border-top:1px solid var(--accent);border-left:1px solid var(--accent);} .ds-frame::after{bottom:-6px;right:-6px;border-bottom:1px solid var(--accent);border-right:1px solid var(--accent);} .ds-tone{background:var(--contour-strong);aspect-ratio:3/2;overflow:hidden;} .ds-img{width:100%;height:100%;background:linear-gradient(135deg,#3a7bd5,#e8b44a 60%,#d44a6a);filter:grayscale(1) contrast(1.08) brightness(1.05);mix-blend-mode:luminosity;opacity:.92;transition:filter .7s var(--ease-out-expo),opacity .7s var(--ease-out-expo),transform .7s var(--ease-out-expo);} .ds-plate:hover .ds-frame,.ds-plate:focus-visible .ds-frame{border-color:var(--accent);} .ds-plate:hover .ds-img,.ds-plate:focus-visible .ds-img{filter:none;mix-blend-mode:normal;opacity:1;transform:scale(1.03);} .ds-plate:focus-visible{outline:2px solid var(--accent);outline-offset:8px;} .ds-cap{position:relative;margin-top:24px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;} .ds-cap h3{margin:0;font-stretch:125%;font-weight:700;font-size:1.6rem;line-height:1.25;} .ds-plate:hover h3{text-decoration:underline;} .ds-fig{font-stretch:125%;font-weight:500;font-size:.875rem;color:var(--ink-soft);margin-right:16px;} .ds-l1{position:absolute;right:-6px;top:calc(-1.5rem + 6px);height:calc(1.5rem - 6px + .65em);width:1px;background:var(--accent);} .ds-l2{position:absolute;right:-6px;top:.65em;height:1px;width:14px;background:var(--accent);} .ds-dot{position:absolute;right:6px;top:calc(.65em - 2px);width:5px;height:5px;border-radius:999px;background:var(--accent);} .ds-sum{margin:8px 0 0;color:var(--ink-soft);font-size:1.0625rem;line-height:1.6;}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "refersTo": "title-block",
+      "description": "Drafting title block for project specs and the footer sheet.",
+      "html": "<dl class=\"ds-tb\"><div><dt>Project</dt><dd class=\"ds-b\">ZeroVPN</dd></div><div><dt>Area</dt><dd>Systems</dd></div><div><dt>Built with</dt><dd>C++, TUN, NAT</dd></div><div><dt>Figure</dt><dd>Fig. 2 of 8</dd></div></dl>",
+      "css": ":host{--bg:#0d1b2a;--bg-raise:#112236;--ink:#d9e6f2;--ink-soft:#a9bccf;--contour:#22405f;--contour-strong:#2e5479;--accent:#e8b44a;--accent-ink:#0d1b2a;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;color:var(--ink);} .ds-tb{margin:0;max-width:360px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);font-size:.95rem;} .ds-tb div{display:grid;grid-template-columns:7.5rem 1fr;} .ds-tb div+div{border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent);} .ds-tb dt{padding:12px 16px;color:var(--ink-soft);border-right:1px solid color-mix(in srgb,var(--ink) 35%,transparent);} .ds-tb dd{margin:0;padding:12px 16px;} .ds-tb .ds-b{font-stretch:125%;font-weight:700;}"
+    },
+    {
+      "name": "Bill of Materials Row",
+      "kind": "custom",
+      "refersTo": "bom-row",
+      "description": "Skills table row with zero-padded item number and accent row wash on hover.",
+      "html": "<table class=\"ds-bom\"><thead><tr><th>Item</th><th>Part</th><th>Used in</th></tr></thead><tbody><tr><td class=\"ds-n\">01</td><td>Rust</td><td class=\"ds-u\"><a href=\"#\">KYT</a></td></tr><tr><td class=\"ds-n\">02</td><td>Burp Suite</td><td class=\"ds-u\">–</td></tr></tbody></table>",
+      "css": ":host{--bg:#0d1b2a;--bg-raise:#112236;--ink:#d9e6f2;--ink-soft:#a9bccf;--contour:#22405f;--contour-strong:#2e5479;--accent:#e8b44a;--accent-ink:#0d1b2a;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;color:var(--ink);} .ds-bom{border-collapse:collapse;width:100%;max-width:520px;text-align:left;font-variant-numeric:tabular-nums;} .ds-bom thead tr{border-bottom:1px solid var(--ink);} .ds-bom th{padding:12px 16px 12px 0;font-weight:400;font-size:.875rem;color:var(--ink-soft);} .ds-bom tbody tr{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);transition:background-color .25s;} .ds-bom tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent);} .ds-bom td{padding:12px 16px 12px 0;} .ds-n{font-size:.875rem;color:var(--ink-soft);} .ds-bom tr:hover .ds-n{color:var(--accent);} .ds-u{color:var(--ink-soft);font-size:.95rem;} .ds-u a{color:var(--ink);text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,var(--accent) 70%,transparent);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Prussian Cyanotype",
+    "overview": "The site is a set of drawing sheets: an exploded-view technical drawing laid over a live survey terrain, printed in cyanotype blue with one survey-yellow pencil. Everything is drawn with line: 1px ink rules, 45-degree hatching for tone, leader lines that tie a label to its part, dash-dot centre axes, title blocks, and registration ticks at frame corners. Content is numbered as figures (Fig. 1, Fig. 2a, Fig. 4) so the page reads as a single drawing set from the first viewport to the footer's title block.\n\nDensity is calm and spacious. Large unprinted areas let the contour terrain show through; sections sit on a wide 1440px sheet with generous vertical travel between them. Motion is scrubbed by scroll rather than played on a timer: the hero assembly comes apart as the visitor scrolls and goes back together when they scroll up, the contours drift in elevation with scroll and swell under the cursor, and the journey traverse draws its line as it is read.\n\nThe dark sheet (Prussian ground, chalk ink) is the default. The light sheet (pale paper, Prussian ink, darkened ochre accent) is reached through the toggle and is a full second print of the same drawing, not an afterthought. The system rejects the dark developer-portfolio default: no glow cards, no gradient blobs, no typing hero, no shadows.",
+    "keyCharacteristics": [
+      "One typeface, Archivo Variable, in two widths: expanded (125%) for display and drawing lettering, normal for reading.",
+      "One accent, survey yellow, used as a pencil mark: ticks, leader dots, a single highlighted stroke, the primary action, selected state.",
+      "Line, hatch and tonal fill instead of shadow; square corners everywhere except chips and the round theme toggle.",
+      "A full-viewport canvas of contour lines behind every page, tinted from the theme tokens.",
+      "Project images print as duotones on index sheets and return to colour on hover or focus.",
+      "Scroll-scrubbed, reversible motion; reduced motion gets the finished drawing, not a lesser one."
+    ],
+    "rules": [
+      {
+        "name": "The One Pencil Rule",
+        "body": "Survey yellow is the only chromatic colour. It marks, it never fills an area larger than a button. One highlighted stroke per drawing layer, one dot per leader.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Sheet Rule",
+        "body": "No component hard-codes a hex. Everything reads the role tokens so the light sheet is a complete reprint; the contour canvas re-reads the tokens when `data-theme` changes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Drafted Lettering Rule",
+        "body": "Expanded width is for drawing lettering only: display, headlines, titles, figure references, buttons. Paragraphs, captions and table cells stay at normal width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Figure Caption Rule",
+        "body": "A figure reference (\"Fig. 3\") sits inline at the start of a caption or beside a title, in expanded ink, followed by the caption in soft ink. It is never a standalone line above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Surfaces never lift. If something needs separation, give it a rule, a frame, a hatch or the raise tone.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Corners are drafted, not rounded. Pills are reserved for chips and the toggle.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** draw with line: 1px ink frames, 45-degree hatching for tone, leader lines with an accent dot, dash-dot axes, title blocks.",
+      "**Do** number content as figures and place the \"Fig.\" reference inline in a caption or beside a title.",
+      "**Do** keep survey yellow to marks: ticks, dots, one stroke per drawing, the primary action, selected state, focus.",
+      "**Do** read colour from the role tokens so both sheets stay complete; check accent text against AA on both grounds.",
+      "**Do** use expanded Archivo (125%) for lettering and normal width for reading text.",
+      "**Do** print index-sheet plate images as duotones that return to colour on hover and focus, and show detail-page images in full colour.",
+      "**Do** tie motion to scroll with scrub so it reverses, and give reduced-motion visitors the finished, exploded drawing with still contours."
+    ],
+    "donts": [
+      "**Don't** use box shadows, glow cards or gradient blobs; the glow cursor is the only soft gradient.",
+      "**Don't** round corners on buttons, frames, tables or blocks; pills are for chips and the toggle only.",
+      "**Don't** add a second accent hue or fill large areas with survey yellow.",
+      "**Don't** set paragraphs, captions or table cells in the expanded width.",
+      "**Don't** use a typing hero, preloader or timer-driven looping animation.",
+      "**Don't** fade body text on scroll; only drawing marks (markers, leaders, labels) animate opacity."
+    ]
+  }
+}

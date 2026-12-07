@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.playwright-mcp/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+*.local

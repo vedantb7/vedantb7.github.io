@@ -1,0 +1,23 @@
+export const SITE = {
+  name: "Vedant Bondekar",
+  initials: "VB",
+  url: "https://vedantb7.github.io",
+  line: "Builds software and studies how it breaks.",
+  study: "CSE undergrad, IIT Gandhinagar",
+  email: "vedantbondekar@gmail.com",
+  github: "https://github.com/vedantb7",
+  linkedin: "https://www.linkedin.com/in/vedant-bondekar-937808322/",
+  bio: [
+    "I'm Vedant, a computer science student at IIT Gandhinagar who likes working where engineering meets creativity. I keep learning and keep up with new technology, and every new thing I pick up makes the work more exciting.",
+    "My main interests are programming and cybersecurity, and I have also explored web development.",
+    "Outside coursework, I take part in social, cultural and technical activities on campus.",
+  ],
+  quote: "Our lives are not defined by any one action. Our lives are the sum of our choices.",
+  /** The four layers of the hero drawing, top to bottom. */
+  layers: [
+    { name: "Web", detail: "React, Node.js, Next.js" },
+    { name: "Security", detail: "Burp Suite, Ghidra, Nmap" },
+    { name: "Networks", detail: "TUN, NAT, Socket.io" },
+    { name: "Systems", detail: "C/C++, Rust, Linux" },
+  ],
+} as const;
