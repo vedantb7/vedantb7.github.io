@@ -457,6 +457,90 @@ table {
 .layer.is-selected path:not(.fill-raise) {
   stroke: var(--accent);
 }
+/* layer names: phones only; desktop shows the plates unlabelled */
+.layer-name {
+  font-family: var(--font-sans);
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: 46px;
+}
+@media (min-width: 768px) {
+  .layer-name { display: none; }
+}
+
+/* Station cursor (desktop): accent dot on the pointer, a trailing ring that opens over links */
+html.has-station-cursor,
+html.has-station-cursor * {
+  cursor: none !important;
+}
+html.has-station-cursor :is(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+.station-cursor {
+  --sc-mark: var(--accent);
+  --sc-ring: var(--ink);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.station-cursor.is-shown { opacity: 1; }
+.station-cursor.is-inv { --sc-mark: var(--bg); --sc-ring: var(--bg); }
+.sc-dot,
+.sc-ring,
+.sc-ping {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.sc-dot::before,
+.sc-ring::before,
+.sc-ping::before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.sc-dot::before {
+  width: 6px;
+  height: 6px;
+  background: var(--sc-mark);
+  transition: background-color 0.25s;
+}
+.sc-ring::before {
+  width: 26px;
+  height: 26px;
+  border: 1px solid color-mix(in srgb, var(--sc-ring) 70%, transparent);
+  transition: width 0.45s var(--ease-out-expo), height 0.45s var(--ease-out-expo), border-color 0.3s;
+}
+.station-cursor.is-on .sc-ring::before {
+  width: 56px;
+  height: 56px;
+  border-color: var(--sc-mark);
+}
+.station-cursor.is-down .sc-ring::before {
+  width: 20px;
+  height: 20px;
+}
+.sc-ping::before {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--sc-mark);
+  opacity: 0;
+}
+.sc-ping.is-pinging::before {
+  animation: sc-ping 0.6s var(--ease-out-expo);
+}
+@keyframes sc-ping {
+  from { opacity: 0.9; scale: 1; }
+  to { opacity: 0; scale: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-ring::before { transition: border-color 0.3s; }
+}
 
 /* View transition for plate → project page */
 /* page changes: the old sheet fades out fast, the new one settles up into place */

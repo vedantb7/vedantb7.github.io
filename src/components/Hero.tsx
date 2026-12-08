@@ -43,6 +43,7 @@ export default function Hero() {
         tl.fromTo(g, { y: ASSEMBLED[i] }, { y: EXPLODED[i], duration: 1 }, 0);
       });
       tl.to(".hero-cue", { opacity: 0, duration: 0.2 }, 0);
+      tl.fromTo(".layer-name", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.65);
       tl.to(".hero-copy", { yPercent: -18, duration: 1 }, 0);
       tl.to({}, { duration: 0.25 }); // hold the exploded view before release
 
@@ -75,7 +76,7 @@ export default function Hero() {
             >
               <div className="flex items-start justify-between gap-4">
                 <p className="lettering text-lg font-bold">
-                  <span className="text-accent">{4 - sel!}</span>&ensp;{layer.name}
+                  {layer.name}
                 </p>
                 <button type="button" className="text-sm text-soft underline-offset-4 hover:underline" onClick={() => setSel(null)}>
                   Close

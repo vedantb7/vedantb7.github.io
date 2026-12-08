@@ -7,6 +7,7 @@ import Nav from "./components/Nav";
 import ContourField from "./components/ContourField";
 import SceneField from "./components/SceneField";
 import GlowCursor from "./components/GlowCursor";
+import StationCursor from "./components/StationCursor";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import ProjectPage from "./pages/ProjectPage";
@@ -38,6 +39,7 @@ function Layout() {
       <GlowCursor />
       <Nav />
       <Outlet />
+      <StationCursor />
     </>
   );
 }
