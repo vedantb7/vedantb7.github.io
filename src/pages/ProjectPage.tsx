@@ -1,5 +1,4 @@
 import { Link, useParams } from "react-router";
-import Footer from "../components/Footer";
 import NotFound from "./NotFound";
 import { PROJECTS, findProject } from "../data/projects";
 import { SITE } from "../data/site";
@@ -126,7 +125,6 @@ export default function ProjectPage() {
           </Link>
         </nav>
       </main>
-      <Footer sheet={project.title} />
     </>
   );
 }

@@ -62,4 +62,19 @@ export const TIMELINE: TimelineEntry[] = [
         month: "July",
         activity: "Selected as a Student Guide for the 2026-27 academic year"
     },
+    {
+        year: "2026",
+        month: "November",
+        activity: "Started as an intern at TCode"
+    },
+    {
+        year: "2026",
+        month: "December",
+        activity: "Participated in Inter-IIT Technical Meet 2026"
+    },
+    {
+        year: "2026",
+        month: "December",
+        activity: "Participated in Inter-IIT Cultural Meet 2026"
+    },
 ];

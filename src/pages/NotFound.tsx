@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import Footer from "../components/Footer";
 import { SITE } from "../data/site";
 import { useMeta } from "../lib/meta";
 
@@ -19,7 +18,6 @@ export default function NotFound() {
           </Link>
         </div>
       </main>
-      <Footer sheet="Not found" />
     </>
   );
 }

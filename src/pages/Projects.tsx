@@ -1,6 +1,5 @@
 import { useSearchParams } from "react-router";
 import Plate from "../components/Plate";
-import Footer from "../components/Footer";
 import { PROJECTS } from "../data/projects";
 import { SITE } from "../data/site";
 import { useMeta } from "../lib/meta";
@@ -70,7 +69,6 @@ export default function Projects() {
           </div>
         )}
       </main>
-      <Footer sheet="Projects" />
     </>
   );
 }

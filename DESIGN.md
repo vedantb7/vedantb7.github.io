@@ -105,7 +105,7 @@ components:
 
 **Creative North Star: "The Prussian Cyanotype"**
 
-The site is a set of drawing sheets: an exploded-view technical drawing laid over a live survey terrain, printed in cyanotype blue with one survey-yellow pencil. Everything is drawn with line: 1px ink rules, 45-degree hatching for tone, leader lines that tie a label to its part, dash-dot centre axes, title blocks, and registration ticks at frame corners. Content is numbered as figures (Fig. 1, Fig. 2a, Fig. 4) so the page reads as a single drawing set from the first viewport to the footer's title block.
+The site is a set of drawing sheets: an exploded-view technical drawing laid over a live survey terrain, printed in cyanotype blue with one survey-yellow pencil. Everything is drawn with line: 1px ink rules, 45-degree hatching for tone, leader lines that tie a label to its part, dash-dot centre axes, title blocks, and registration ticks at frame corners. Content is numbered as figures (Fig. 1, Fig. 2a, Fig. 4) so the page reads as a single drawing set from the first viewport to the last.
 
 Density is calm and spacious. Large unprinted areas let the contour terrain show through; sections sit on a wide 1440px sheet with generous vertical travel between them. Motion is scrubbed by scroll rather than played on a timer: the hero assembly comes apart as the visitor scrolls and goes back together when they scroll up, the contours drift in elevation with scroll and swell under the cursor, and the journey traverse draws its line as it is read.
 
@@ -136,7 +136,7 @@ A two-sheet cyanotype palette: deep Prussian blues and chalk ink, with one warm 
 - **Contour Index** / **Paper Contour Index**: every fifth index contour, the duotone tint under plate images, and the scrollbar thumb (`--contour-strong`).
 - **Accent Ink**: text on an accent fill; equals the ground of the active sheet (`--accent-ink`).
 
-Hairlines and soft borders are mixed from ink, not separate tokens: ink at 18% (row and nav dividers), 25% (list rules), 30-35% (title blocks, footer, toggle ring), 40% (chips, empty-state dashed box).
+Hairlines and soft borders are mixed from ink, not separate tokens: ink at 18% (row and nav dividers), 25% (list rules), 30-35% (title blocks, toggle ring), 40% (chips, empty-state dashed box).
 
 ### Named Rules
 **The One Pencil Rule.** Survey yellow is the only chromatic colour. It marks, it never fills an area larger than a button. One highlighted stroke per drawing layer, one dot per leader.
@@ -182,7 +182,7 @@ The system is flat. There are no box shadows anywhere. Depth comes from drawing 
 
 ## Shapes
 
-Square corners throughout: buttons, plate frames, title blocks, tables, the footer block and the empty-state box all have 0 radius. The only round forms are the pill chips, the 40px circular theme toggle, leader dots and node ellipses in the drawing, and a 2px softening on the focus ring. Frames are 1px ink lines; plate frames carry 14px L-shaped registration ticks in accent at the top-left and bottom-right corners, offset 6px outside the frame. Axes are dash-dot (14/6/3/6 in the drawing, a 10/6/2/6 repeat as a CSS rule).
+Square corners throughout: buttons, plate frames, title blocks, tables and the empty-state box all have 0 radius. The only round forms are the pill chips, the 40px circular theme toggle, leader dots and node ellipses in the drawing, and a 2px softening on the focus ring. Frames are 1px ink lines; plate frames carry 14px L-shaped registration ticks in accent at the top-left and bottom-right corners, offset 6px outside the frame. Axes are dash-dot (14/6/3/6 in the drawing, a 10/6/2/6 repeat as a CSS rule).
 
 ### Named Rules
 **The Square Corner Rule.** Corners are drafted, not rounded. Pills are reserved for chips and the toggle.
@@ -211,7 +211,7 @@ A project drawn as a plate: a 1px ink frame with a 10px inset around a 3:2 image
 - **Transition:** the image carries a view-transition name so it travels from plate to detail page (0.35s).
 
 ### Title Blocks
-The project detail spec sheet and the footer use the drafting title block: a grid of cells ruled with ink at 35%, keys in soft ink in a 7.5rem column, values in ink with the first value in expanded bold. The footer block reads name, "Sheet: <page>", year and links. On desktop the detail title block is sticky beside the copy.
+The project detail spec sheet uses the drafting title block: a grid of cells ruled with ink at 35%, keys in soft ink in a 7.5rem column, values in ink with the first value in expanded bold. There is no site footer; pages end on their last section. On desktop the detail title block is sticky beside the copy.
 
 ### Skills
 Skills render as chip rows: one row per group (Programming, Tools, Security) under an ink rule, the group name in accent lettering on the left, skills as outlined pill chips that fill accent and lift 2px on hover. Skills are independent of projects: no "used in" links.
@@ -220,7 +220,7 @@ Skills render as chip rows: one row per group (Programming, Tools, Security) und
 The journey is a switchback route across the full sheet width: it runs left to right through a row of checkpoints, makes a rounded U-turn at the edge, runs right to left through the next row, and so on (4 checkpoints a row from 1024px, 3 from 600px, 2 on phones). Each checkpoint is a transit-style stop: a 15px ring on ground fill with a centre dot, with its date and activity centred under it. A 1px contour-strong route shows the whole path from the left edge to the last checkpoint; a 2px accent line draws along it with scroll, and a 9px accent dot rides its tip so the direction of travel reads on the reversed rows. The background contour map under this section is kept faint so it never reads as a second route. When the line reaches a checkpoint its ring and dot turn accent; the current stop gets a faint accent fill, a larger dot and a soft pulse ring (none under reduced motion); its text goes from soft ink to full ink, and a large accent year (Archivo expanded bold) rolls to that checkpoint's year beside an "07 of 12" progress bar. On screens at least 768px wide where the drawing fits, the section pins under the nav for 140% of a viewport while the route draws; otherwise it draws against a reading line at 70% of the viewport. Under reduced motion the route is drawn in full. Upcoming text stays readable in soft ink.
 
 ### Touch and small screens
-Every tap target is at least 44px tall (nav links, footer links, theme toggle, menu rows); filter chips grow to 40px on touch or below 768px. The selected-work rows keep the thumbnail layout through tablets and switch to the five-column index from 1024px, which shows no images (no hover preview). On phones the journey's year and progress bar stick under the nav while the route scrolls and release when the route ends.
+Every tap target is at least 44px tall (nav links, theme toggle, menu rows); filter chips grow to 40px on touch or below 768px. The selected-work rows keep the thumbnail layout through tablets and switch to the five-column index from 1024px, which shows no images (no hover preview). On phones the journey's year and progress bar stick under the nav while the route scrolls and release when the route ends.
 
 ### Navigation
 No bar. Top-left, the VB initials as plain text in expanded bold 1.25rem (accent on hover; 44px tap area). Top-right, section links in soft ink at 0.95rem; the link for the section in view turns ink and gets a 5px accent dot above it. "All projects" is a pill with a 35% ink ring, accent when on a projects page; then the 44px theme toggle. Over the hero the nav sits on nothing; once scrolled, a solid ground fades out 28px below it so content never shows through. It slides up out of view when scrolling down and returns on any scroll up, near the top, with the menu open, or when focused; sticky elements (the journey stage and phone year bar) follow it via `--nav-h`. Below 768px the links fold into a pill "Menu" button (two-line icon that crosses into an X) that drops a full-width panel of 56px rows in expanded bold 1.5rem: Work, About, Journey, Contact, All projects; it opens with focus on the first link and closes on a link, Escape or a tap outside. The favicon is the circular version: light VB initials on a ground-colour circle with a contour-strong ring.

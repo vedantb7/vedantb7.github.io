@@ -4,7 +4,6 @@ import About from "../components/About";
 import BillOfMaterials from "../components/BillOfMaterials";
 import Traverse from "../components/Traverse";
 import Contact from "../components/Contact";
-import Footer from "../components/Footer";
 import { SITE } from "../data/site";
 import { useMeta } from "../lib/meta";
 
@@ -24,7 +23,6 @@ export default function Home() {
         <Traverse />
         <Contact />
       </main>
-      <Footer sheet="Home" />
     </>
   );
 }

@@ -3,7 +3,7 @@ import { SITE } from "../data/site";
 import { prefersReducedMotion, ScrollTrigger } from "../lib/motion";
 
 const GLYPHS = "0123456789abcdef";
-const HIGHLIGHT = ["engineering", "meets", "creativity."];
+const HIGHLIGHT = ["find", "out", "how", "they", "work."];
 const scramble = (w: string) => w.replace(/[^\s]/g, () => GLYPHS[(Math.random() * 16) | 0]);
 
 // The opening sentence becomes the statement; the rest of the bio sits beneath it.

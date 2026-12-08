@@ -8,8 +8,8 @@ export const SITE = {
   github: "https://github.com/vedantb7",
   linkedin: "https://www.linkedin.com/in/vedant-bondekar-937808322/",
   bio: [
-    "I'm Vedant, a computer science student at IIT Gandhinagar who likes working where engineering meets creativity. I keep learning and keep up with new technology, and every new thing I pick up makes the work more exciting.",
-    "My main interests are programming and cybersecurity, and I have also explored web development.",
+    "I'm Vedant, a computer science student at IIT Gandhinagar who builds things to find out how they work. Once something runs, I like to push on it and see where it gives.",
+    "My work spans development, security, networks and AI. I enjoy the parts where they meet: software that has to hold up against someone trying to break it, networks that can be understood and steered, and models that have to cope with what they were never trained on.",
     "Outside coursework, I take part in social, cultural and technical activities on campus.",
   ],
   quote: "Our lives are not defined by any one action. Our lives are the sum of our choices.",
