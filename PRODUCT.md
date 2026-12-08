@@ -25,7 +25,7 @@ A developer who builds across the stack and also understands how systems break: 
 ## Capabilities and Constraints
 
 - Pages: home (hero, about, featured projects, skills, journey timeline, contact), `/projects` (all projects, filterable by category/tag), `/projects/<slug>` (one page per project). Old `project-detail.html?id=N` links redirect to the slug route.
-- Home shows 3–4 featured projects (`featured: true` in data) plus an "Explore more" link to `/projects`. Initial featured set: PhishingShield, ZeroVPN, Trado, KYT.
+- Home shows 4 featured projects (`FEATURED_ORDER` in `src/data/projects.ts`, each also marked `featured: true`) plus a link to `/projects`. Current set, in order: Intelligent Network Assistant, Unseen Attack Generalization, ZeroVPN, KYT.
 - Data lives in typed data files (projects, skills, timeline) so adding a project is a data edit only. More projects will be added over time.
 - Project descriptions become structured fields (summary, features list, results list, tags, links) instead of emoji-bulleted template strings.
 - Dark theme by default; a toggle switches to light and the choice is remembered.

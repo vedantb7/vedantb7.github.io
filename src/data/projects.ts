@@ -1,6 +1,6 @@
 /**
  * Single source of truth for every project.
- * To add a project: append one object. Home shows entries with `featured: true`;
+ * To add a project: append one object. Home shows the slugs in FEATURED_ORDER (mark them `featured: true`);
  * /projects lists all of them; /projects/<slug> is generated for each.
  */
 export type Project = {
@@ -13,21 +13,112 @@ export type Project = {
   featured?: boolean;
   tags: string[];
   thumbnail: string;
+  /** Alt text when the image is not a screenshot (defaults to "Screenshot of <title>"). */
+  thumbnailAlt?: string;
   summary: string;
   overview: string[];
   features: string[];
   results?: string[];
-  links: { repo?: string; live?: string };
+  links: { repo?: string; live?: string; /** further sources, e.g. an earlier version */ more?: { label: string; url: string }[] };
 };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "intelligent-network-assistant",
+    legacyId: 11, // new project: no legacy page, id kept unique
+    title: "Intelligent Network Assistant",
+    category: "Networking & AI",
+    year: "2026",
+    featured: true,
+    tags: ["Python", "MCP", "LLM", "nftables", "Raspberry Pi"],
+    thumbnail: "/img/proj-11.webp",
+    thumbnailAlt: "Intelligent Network Assistant cover: a plain-language request passes a policy shield to a router that limits one device and blocks another",
+    summary: "Configure a network by asking in plain language: an LLM picks the action, a policy guard decides if it is allowed.",
+    overview: [
+      "A natural-language configuration assistant for a Linux router, built as a team of four for CS 331 (Computer Networks) at IIT Gandhinagar.",
+      "An operator types a request such as limiting a device's bandwidth or blocking a client. An LLM turns it into a call to an MCP tool; the MCP server checks the call against a schema and a set of safety rules before anything touches the network, and logs every decision.",
+      "Version 1 ran on a simulated network in Docker containers. Version 2 moved to real hardware: a Raspberry Pi 5 acting as the Wi-Fi router, with a rule-based parser that keeps it working without the LLM.",
+    ],
+    features: [
+      "Natural-language requests turned into MCP tool calls by an LLM (OpenRouter)",
+      "Rule-based intent parser as an offline fallback",
+      "Policy engine with declarative safety rules: protected devices and bounded rates",
+      "Firewalling and client blocking with nftables",
+      "DHCP reservations tied to MAC-IP sets to stop spoofing",
+      "Audit log of every request and decision",
+      "Version 1: Docker network simulation; version 2: Raspberry Pi 5 Wi-Fi router",
+    ],
+    links: {
+      repo: "https://github.com/vedantb7/CS331-T009-IntelligentNetworkAssistant",
+      more: [{ label: "Version 1 source", url: "https://github.com/vedantb7/inaV1" }],
+    },
+  },
+  {
+    slug: "attack-generalization-study",
+    legacyId: 10, // new project: no legacy page, id kept unique
+    title: "Unseen Attack Generalization",
+    category: "Machine Learning & Security",
+    year: "2026",
+    featured: true,
+    tags: ["Python", "scikit-learn", "XGBoost", "NSL-KDD", "React"],
+    thumbnail: "/img/proj-10.webp",
+    summary: "Do simple models catch never-seen network attacks better than ensembles? A controlled study on NSL-KDD.",
+    overview: [
+      "A machine learning study for ES 335 at IIT Gandhinagar, written with Dhruv Meshram. It asks whether simpler intrusion detectors (logistic regression, a single decision tree) generalise to unseen attack types better than high-capacity ensembles (random forest, XGBoost).",
+      "The study uses a leakage-free pipeline, five random seeds and 17 attack types that appear only in the test set. The results are published as an interactive research website.",
+    ],
+    features: [
+      "Leakage-free preprocessing: 41 features expanded to 122 input columns",
+      "Five model families compared under one protocol across five seeds",
+      "Threshold-free (ROC-AUC) and fixed false-positive-rate evaluation",
+      "Statistical tests with Holm-Bonferroni correction",
+      "Compute and model-size comparison for deployment",
+      "Interactive React and TypeScript website with an unseen-attack explorer",
+    ],
+    results: [
+      "Ensembles rank unseen attacks best: ROC-AUC 0.943 (XGBoost) and 0.941 (random forest) against 0.883 (logistic regression) and 0.746 (decision tree), in every seed",
+      "The reported \"collapse\" of random forest on new attacks comes from judging every model at the default 0.5 threshold",
+      "Within one model family, stronger regularisation helps: logistic regression's unseen-attack AUC rises from 0.710 to 0.881",
+      "Simple models score a flow in about 3.4 ms and fit in 4-5 KB; random forest takes 46 ms and 2.9 MB",
+    ],
+    links: {
+      live: "https://vedantb7.github.io/attack-generalization-study/",
+      repo: "https://github.com/vedantb7/attack-generalization-study",
+    },
+  },
+  {
+    slug: "modified-wallz",
+    legacyId: 9, // new project: no legacy page, id kept unique
+    title: "Modified Wallz",
+    category: "Artificial Intelligence",
+    year: "2026",
+    tags: ["Python", "PyTorch", "Reinforcement Learning", "Flask", "React"],
+    thumbnail: "/img/proj-9.webp",
+    summary: "Quoridor with three new rules, and four AI agents that play it, from a greedy baseline to a deep Q-network.",
+    overview: [
+      "A multi-agent AI project for CS 329 (Foundations of AI) at IIT Gandhinagar. It changes the board game Quoridor with three rules (reusable walls, a one-time hop and temporary cell blocks) and studies how different decision-makers handle the race.",
+      "A single game engine drives every agent and the web app. You can play the agents, watch them play each other, and check each published result against the file it came from.",
+    ],
+    features: [
+      "Game engine verified by 461 tests and a fuzzing pass with no invariant failures",
+      "Greedy agent with shortest-path lookahead",
+      "Minimax with alpha-beta pruning and iterative deepening",
+      "Exact retrograde solver for small boards, up to 462,606 states",
+      "Double deep Q-network with legal-action masking and self-play",
+      "Flask API and React web app to play, watch and inspect results",
+    ],
+    results: [
+      "A 640-game factorial ablation shows the one-time hop is the only rule change with a significant effect",
+      "The deep Q-network agrees with the exact solver's game value on 96% of 3x3 positions",
+    ],
+    links: { repo: "https://github.com/vedantb7/FAI_project" },
+  },
   {
     slug: "phishingshield",
     legacyId: 5,
     title: "PhishingShield",
     category: "Cybersecurity & AI",
     year: "2026",
-    featured: true,
     tags: ["PyTorch", "DistilBERT", "NLP", "Machine Learning"],
     thumbnail: "/img/proj-5.webp",
     summary: "Context-aware phishing detection that reads both the message and its URLs.",
@@ -118,7 +209,6 @@ export const PROJECTS: Project[] = [
     title: "Trado",
     category: "Full Stack",
     year: "2026",
-    featured: true,
     tags: ["React", "Node.js", "Express", "MongoDB", "Socket.io"],
     thumbnail: "/img/proj-6.webp",
     summary: "Real-time campus marketplace with live negotiation and trust scores.",
@@ -216,5 +306,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const FEATURED = PROJECTS.filter((p) => p.featured);
+/** Home page selection, in this order. */
+const FEATURED_ORDER = ["intelligent-network-assistant", "attack-generalization-study", "zerovpn", "kyt"];
+export const FEATURED = FEATURED_ORDER.map((slug) => PROJECTS.find((p) => p.slug === slug)!);
 export const findProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);

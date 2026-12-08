@@ -2,7 +2,7 @@ export const SITE = {
   name: "Vedant Bondekar",
   initials: "VB",
   url: "https://vedantb7.github.io",
-  line: "Builds software and studies how it breaks.",
+  line: "Builds things out of curiosity, and keeps poking at them.",
   study: "CSE undergrad, IIT Gandhinagar",
   email: "vedantbondekar@gmail.com",
   github: "https://github.com/vedantb7",
@@ -16,7 +16,7 @@ export const SITE = {
   /** The four layers of the hero drawing, top to bottom. */
   layers: [
     {
-      name: "Web",
+      name: "Development",
       detail: "React, Node.js, Next.js",
       skills: ["React", "Node.js", "Next.js", "JavaScript", "HTML", "CSS", "MongoDB", "Vercel"],
       projects: ["trado", "urlx", "passop", "urtodo"],
@@ -28,13 +28,13 @@ export const SITE = {
       projects: ["phishingshield", "zerovpn", "kyt"],
     },
     {
-      name: "Networks",
+      name: "Network",
       detail: "TUN, NAT, Socket.io",
       skills: ["TUN interfaces", "NAT", "Packet forwarding", "Socket.io", "Wireshark"],
       projects: ["zerovpn", "trado"],
     },
     {
-      name: "Systems",
+      name: "Artificial Intelligence",
       detail: "C/C++, Rust, Linux",
       skills: ["C/C++", "Rust", "Linux", "SQL"],
       projects: ["zerovpn", "kyt", "freshwash"],

@@ -83,7 +83,7 @@ type Station = { x: number; y: number; l: number; fixed: boolean; sx: number; sy
 type Packet = { rail: number; u: number; z: number };
 
 const HEX = "0123456789abcdef";
-const PLAIN = "PHISHINGSHIELD ZEROVPN TRADO KYT ";
+const PLAIN = "INA UNSEEN ATTACKS ZEROVPN KYT "; // the featured projects, decrypted in the Work tunnel
 const hsh = (a: number, b: number) => ((a * 73856093) ^ (b * 19349663)) >>> 0;
 
 export class Scenes {

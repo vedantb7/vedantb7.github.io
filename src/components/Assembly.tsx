@@ -139,8 +139,13 @@ const Assembly = forwardRef<SVGSVGElement, Props>(function Assembly({ exploded, 
             {/* name the layer beside its slab once it is pulled out */}
             <g className="layer-name" aria-hidden="true">
               <path d={`M${rx + 12} ${ry} H${rx + 40}`} strokeWidth={1.3} />
+              {/* a two-word name stacks so it stays inside the drawing on phones */}
               <text x={rx + 54} y={ry + 15} stroke="none" fill="currentColor">
-                {layer.name}
+                {layer.name.split(" ").map((w, k) => (
+                  <tspan key={w} x={rx + 54} dy={k ? "1.1em" : `${-0.55 * (layer.name.split(" ").length - 1)}em`}>
+                    {w}
+                  </tspan>
+                ))}
               </text>
             </g>
           </g>

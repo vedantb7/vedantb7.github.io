@@ -59,13 +59,18 @@ export default function ProjectPage() {
                   View source on GitHub
                 </a>
               )}
+              {project.links.more?.map((l) => (
+                <a key={l.url} href={l.url} target="_blank" rel="noopener" className="btn">
+                  {l.label}
+                </a>
+              ))}
             </div>
           </div>
           <figure>
             <div className="plate-frame">
               <img
                 src={project.thumbnail}
-                alt={`Screenshot of ${project.title}`}
+                alt={project.thumbnailAlt ?? `Screenshot of ${project.title}`}
                 width={1200}
                 height={800}
                 className="aspect-[3/2] w-full object-cover"
