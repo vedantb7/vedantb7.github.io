@@ -119,20 +119,30 @@ export default function SceneField() {
       window.addEventListener("pointerdown", onDown);
     }
 
-    const budget = sc.light < 1 ? 40 : 33; // ~25 fps on phones, ~30 on desktop
+    // Draw every frame so the scenes move in step with the scroll. Each frame's draw
+    // cost is tracked; a device that can't keep up drops to ~30 fps instead of stuttering.
+    let budget = 0, cost = 0;
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (document.hidden || now - last < budget) return;
       const dt = Math.min(now - last, 100) / 1000;
       last = now;
       sc.t += dt;
+      sc.step = dt * 30;
       if (++frames % 20 === 0) measure();
-      smooth += (window.scrollY - smooth) * 0.25;
+      // time-based easing: same feel at 30, 60 or 120 Hz. Scroll eases only lightly,
+      // since Lenis already smooths it; the pointer eases more for a soft follow.
+      const ease = (rate: number) => 1 - Math.exp(-rate * dt);
+      smooth += (window.scrollY - smooth) * ease(30);
+      if (Math.abs(window.scrollY - smooth) < 0.5) smooth = window.scrollY;
       const M = sc.M;
-      M.x += (target.x - M.x) * 0.08;
-      M.y += (target.y - M.y) * 0.08;
-      if (target.px > -999) { M.px += (target.px - M.px) * 0.2; M.py += (target.py - M.py) * 0.2; }
+      M.x += (target.x - M.x) * ease(5);
+      M.y += (target.y - M.y) * ease(5);
+      if (target.px > -999) { M.px += (target.px - M.px) * ease(14); M.py += (target.py - M.py) * ease(14); }
+      const t0 = performance.now();
       render(smooth);
+      cost = cost * 0.9 + (performance.now() - t0) * 0.1;
+      if (frames > 30) budget = cost > (sc.light < 1 ? 7 : 9) ? 32 : cost < 4 ? 0 : budget;
     };
     raf = requestAnimationFrame(frame);
 

@@ -11,14 +11,16 @@ export default function Footer({ sheet }: { sheet: string }) {
         </div>
         <div className={`${cell} border-r text-soft`}>Sheet: {sheet}</div>
         <div className={`${cell} text-soft md:border-r`}>© {new Date().getFullYear()}</div>
-        <div className={`${cell} col-span-2 flex gap-5 border-t md:col-span-1 md:border-t-0`}>
-          <a href={SITE.github} target="_blank" rel="noopener">
+        <div className={`${cell} col-span-2 flex gap-5 border-t py-0 md:col-span-1 md:border-t-0`}>
+          <a href={SITE.github} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center">
             GitHub
           </a>
-          <a href={SITE.linkedin} target="_blank" rel="noopener">
+          <a href={SITE.linkedin} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center">
             LinkedIn
           </a>
-          <a href={`mailto:${SITE.email}`}>Email</a>
+          <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center">
+            Email
+          </a>
         </div>
       </div>
     </footer>

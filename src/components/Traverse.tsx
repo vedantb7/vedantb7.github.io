@@ -21,6 +21,7 @@ export default function Traverse() {
   const svg = useRef<SVGSVGElement>(null);
   const base = useRef<SVGPathElement>(null);
   const draw = useRef<SVGPathElement>(null);
+  const head = useRef<SVGCircleElement>(null);
   const [active, setActive] = useState(0);
 
   useLayoutEffect(() => {
@@ -35,11 +36,11 @@ export default function Traverse() {
     let lastSize = "";
 
     const build = () => {
-      const size = `${ol.clientWidth}x${window.innerHeight}`;
+      const size = `${ol.clientWidth}x${window.innerWidth >= 768 ? window.innerHeight : 0}`;
       if (size === lastSize) return;
       lastSize = size;
       const W = ol.clientWidth;
-      const C = W >= 1024 ? 4 : W >= 600 ? 3 : 2;
+      const C = W >= 880 ? 4 : W >= 600 ? 3 : 2;
       const R = W >= 600 ? 56 : 26; // turn radius: how far the U-turn bulges
       const colW = (W - 2 * R) / C;
       const textW = colW - (W >= 600 ? 24 : 10);
@@ -76,10 +77,6 @@ export default function Traverse() {
         }
         marks.push(segs.length);
       }
-      const end = pts[N - 1];
-      const tailRight = end.r % 2 === 0;
-      segs.push(`L ${tailRight ? W - R : R} ${end.y}`);
-
       const p = draw.current!;
       lens = marks.map((m) => {
         p.setAttribute("d", segs.slice(0, m).join(" "));
@@ -90,6 +87,7 @@ export default function Traverse() {
       p.setAttribute("d", d);
       base.current!.setAttribute("d", d);
       total = p.getTotalLength();
+      lens[N - 1] = total;
       p.style.strokeDasharray = `${total}`;
       svg.current!.setAttribute("viewBox", `0 0 ${W} ${ol.offsetHeight}`);
       svg.current!.setAttribute("width", String(W));
@@ -98,7 +96,7 @@ export default function Traverse() {
       // pin only when the whole drawing fits on screen
       wrap.current!.style.height = "";
       stage.current!.style.position = "";
-      pinned = !reduced && window.innerWidth >= 768 && stage.current!.offsetHeight <= window.innerHeight - NAV;
+      pinned = !reduced && window.innerWidth >= 768 && stage.current!.offsetHeight <= window.innerHeight - NAV - 8;
       extra = pinned ? window.innerHeight * 1.4 : 0;
       if (pinned) {
         wrap.current!.style.height = `${stage.current!.offsetHeight + extra}px`;
@@ -122,6 +120,14 @@ export default function Traverse() {
       }
       const len = p * total;
       draw.current!.style.strokeDashoffset = `${total - len}`;
+      // a dot rides the tip of the line, so the direction of travel reads on reversed rows
+      const h = head.current!;
+      if (len > 1 && len < total - 1) {
+        const pt = draw.current!.getPointAtLength(len);
+        h.setAttribute("cx", String(pt.x));
+        h.setAttribute("cy", String(pt.y));
+        h.style.opacity = "1";
+      } else h.style.opacity = "0";
       let k = -1;
       lens.forEach((l, i) => {
         if (l <= len + 1) k = i;
@@ -157,11 +163,30 @@ export default function Traverse() {
   }, []);
 
   const yearIdx = YEARS.indexOf(TIMELINE[active].year);
+  const yearBlock = (
+    <>
+      <p className="year-roll text-[clamp(2.6rem,6vw,5.5rem)]">
+        <span style={{ transform: `translateY(${-yearIdx * 0.9}em)` }}>
+          {YEARS.map((y) => (
+            <span key={y}>{y}</span>
+          ))}
+        </span>
+      </p>
+      <div className="pb-1.5">
+        <div className="route-bar">
+          <span style={{ width: `${((active + 1) / N) * 100}%` }} />
+        </div>
+        <p className="lettering mt-2 text-sm text-soft">
+          {pad(active + 1)} of {N}
+        </p>
+      </div>
+    </>
+  );
 
   return (
     <section id="journey" aria-labelledby="journey-title" className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
       <div ref={wrap} className="relative">
-        <div ref={stage} className="top-16 py-6">
+        <div ref={stage} className="top-[var(--nav-h,64px)] py-4">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <div>
               <h2 id="journey-title" className="section-title">
@@ -169,52 +194,46 @@ export default function Traverse() {
               </h2>
               <p className="measure mt-4 text-soft">Activities and roles since joining IIT Gandhinagar, checkpoint by checkpoint.</p>
             </div>
-            <div className="flex items-end gap-5" aria-hidden="true">
-              <p className="year-roll text-[clamp(3rem,6vw,5.5rem)]">
-                <span style={{ transform: `translateY(${-yearIdx * 0.9}em)` }}>
-                  {YEARS.map((y) => (
-                    <span key={y}>{y}</span>
-                  ))}
-                </span>
-              </p>
-              <div className="pb-1.5">
-                <div className="route-bar">
-                  <span style={{ width: `${((active + 1) / N) * 100}%` }} />
-                </div>
-                <p className="lettering mt-2 text-sm text-soft">
-                  {pad(active + 1)} of {N}
-                </p>
-              </div>
+            <div className="hidden items-end gap-5 md:flex" aria-hidden="true">
+              {yearBlock}
             </div>
           </div>
 
-          <ol ref={list} className="relative mt-10 md:mt-14">
-            <svg ref={svg} className="pointer-events-none absolute top-0 left-0 overflow-visible" aria-hidden="true">
-              <path ref={base} fill="none" stroke="var(--contour-strong)" strokeWidth="1" />
-              <path ref={draw} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-            {TIMELINE.map((e, i) => (
-              <li key={i} className="route-st absolute text-center">
-                <span className="route-mark mx-auto block" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 20 20">
-                    <circle className="route-ring" cx="10" cy="10" r="7.5" />
-                    <circle className="route-dot" cx="10" cy="10" r="3" />
-                  </svg>
-                </span>
-                <p className="lettering mt-3 text-[0.78rem] text-soft">
-                  <time>
-                    {e.month} {e.year}
-                  </time>
-                </p>
-                <p className="route-act mt-1 text-[0.92rem] leading-snug text-balance md:text-[1rem]">{e.activity}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-10 text-sm text-soft">
-            <span className="lettering text-ink">Fig. 5</span>&ensp;Traverse, {TIMELINE[0]?.year} to {TIMELINE.at(-1)?.year}.
-          </p>
+          <div className="relative">
+            {/* phones: the year and progress ride along under the nav while the route scrolls */}
+            <div className="route-sticky sticky top-[var(--nav-h,64px)] z-10 -mx-5 mt-8 flex items-end gap-4 px-5 py-3 md:hidden" aria-hidden="true">
+              {yearBlock}
+            </div>
+
+            <ol ref={list} className="relative mt-6 md:mt-10">
+              <svg ref={svg} className="pointer-events-none absolute top-0 left-0 overflow-visible" aria-hidden="true">
+                <path ref={base} fill="none" stroke="var(--contour-strong)" strokeWidth="1" />
+                <path ref={draw} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
+                <circle ref={head} r="4.5" className="route-head" />
+              </svg>
+              {TIMELINE.map((e, i) => (
+                <li key={i} className="route-st absolute text-center">
+                  <span className="route-mark mx-auto block" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 20 20">
+                      <circle className="route-ring" cx="10" cy="10" r="7.5" />
+                      <circle className="route-dot" cx="10" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <p className="lettering mt-3 text-[0.82rem] text-soft">
+                    <time>
+                      {e.month} {e.year}
+                    </time>
+                  </p>
+                  <p className="route-act mt-1 text-[0.95rem] leading-snug text-balance md:text-[1rem]">{e.activity}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
+      <p className="mt-6 text-sm text-soft">
+        <span className="lettering text-ink">Fig. 5</span>&ensp;Traverse, {TIMELINE[0]?.year} to {TIMELINE.at(-1)?.year}.
+      </p>
     </section>
   );
 }

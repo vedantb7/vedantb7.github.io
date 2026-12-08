@@ -41,10 +41,6 @@ export default function Hero() {
       layers.forEach((g) => {
         const i = Number(g.dataset.i);
         tl.fromTo(g, { y: ASSEMBLED[i] }, { y: EXPLODED[i], duration: 1 }, 0);
-        const leader = g.querySelector(".leader");
-        const label = g.querySelector(".label");
-        tl.fromTo(leader, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.35 + i * 0.08);
-        tl.fromTo(label, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3 }, 0.45 + i * 0.08);
       });
       tl.to(".hero-cue", { opacity: 0, duration: 0.2 }, 0);
       tl.to(".hero-copy", { yPercent: -18, duration: 1 }, 0);
@@ -66,9 +62,6 @@ export default function Hero() {
 
   return (
     <header ref={root} id="top" className="relative h-svh min-h-[640px] overflow-hidden">
-      <p className="absolute top-24 left-10 hidden whitespace-nowrap text-sm text-soft md:block">
-        <span className="lettering text-ink">Fig. 1</span>&ensp;The stack I work across, in exploded view.
-      </p>
       <div className="mx-auto grid h-full max-w-[1440px] grid-cols-1 grid-rows-[1fr_auto] px-5 pt-20 pb-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:grid-rows-1 md:px-10 md:pb-12">
         <div className="relative order-1 min-h-0 [perspective:1400px] md:order-2">
           <div ref={tilt} className="h-full w-full will-change-transform">

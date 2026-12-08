@@ -90,6 +90,8 @@ export class Scenes {
   W = 0;
   H = 0;
   t = 0;
+  /** frame step relative to the 30 fps the scenes were tuned at (1 = one 30 fps frame) */
+  step = 1;
   light = 1; // 1 = full scene, <1 = lighter scene for phones
   C!: Palette;
   M: Pointer = { x: 0, y: 0, px: -9999, py: -9999 };
@@ -206,8 +208,10 @@ export class Scenes {
         const y = (((f.y - st.lp * sp[l]) % span) + span) % span - H * 0.6;
         const x = f.x + M.x * 30 * (l + 1);
         const dx = x + f.ox - M.px, dy = y + f.oy - M.py, d = Math.hypot(dx, dy) || 1;
-        if (d < 160 && l === 2) { f.vx += (dx / d) * 0.6; f.vy += (dy / d) * 0.6; }
-        f.vx *= 0.9; f.vy *= 0.9; f.ox += f.vx; f.oy += f.vy; f.ox *= 0.985; f.oy *= 0.985;
+        const k = this.step;
+        if (d < 160 && l === 2) { f.vx += (dx / d) * 0.6 * k; f.vy += (dy / d) * 0.6 * k; }
+        const damp = 0.9 ** k, home = 0.985 ** k;
+        f.vx *= damp; f.vy *= damp; f.ox += f.vx * k; f.oy += f.vy * k; f.ox *= home; f.oy *= home;
         const g = { ...f, sx: x + f.ox, sy: y + f.oy + (st.yOff * (l + 1)) / 3, r: f.rot + t * f.spin * 0.1 + st.lp * 0.0004 * (l - 1) };
         if (g.sy > -80 && g.sy < H + 80 && g.sx > -80 && g.sx < W + 80) this.glyph(g, al[l] * st.a, l === 2 && d < 200);
       }
@@ -251,7 +255,7 @@ export class Scenes {
           let ch = HEX[hsh(ring, k) % 16];
           if (d < 190) {
             const u = d / 190;
-            ch = u < 0.5 ? PLAIN[(k + ring * 7) % PLAIN.length] : Math.random() < 0.35 ? HEX[(Math.random() * 16) | 0] : ch;
+            ch = u < 0.5 ? PLAIN[(k + ring * 7) % PLAIN.length] : Math.random() < 0.35 * this.step ? HEX[(Math.random() * 16) | 0] : ch;
             ctx.fillStyle = rgba(C.acc, Math.min(1, a * 1.6) * (1 - u * 0.5));
           } else ctx.fillStyle = rgba(C.mid, a * 0.42);
           ctx.fillText(ch, x, y);
@@ -267,12 +271,12 @@ export class Scenes {
     for (let k = 0; k < 4; k++) { ctx.moveTo(far[k][0], far[k][1]); ctx.lineTo(nr[k][0], nr[k][1]); }
     ctx.stroke();
     const Z = rings + 1;
-    if (Math.random() < 0.18) this.PK.push({ rail: (Math.random() * 4) | 0, u: Math.random(), z: Z });
+    if (Math.random() < 0.18 * this.step) this.PK.push({ rail: (Math.random() * 4) | 0, u: Math.random(), z: Z });
     for (const _ of this.clicks.splice(0)) for (let k = 0; k < 28; k++) this.PK.push({ rail: k % 4, u: Math.random(), z: Z - Math.random() * 3 });
     ctx.lineWidth = 1.6;
     for (let i = this.PK.length - 1; i >= 0; i--) {
       const p = this.PK[i];
-      p.z -= 0.18 * (1 + (Z - p.z) * 0.06);
+      p.z -= 0.18 * (1 + (Z - p.z) * 0.06) * this.step;
       if (p.z < 0.6) { this.PK.splice(i, 1); continue; }
       const c = corners(p.z), a = c[p.rail], b = c[(p.rail + 1) % 4];
       const c2 = corners(p.z + 0.5), a2 = c2[p.rail], b2 = c2[(p.rail + 1) % 4];
@@ -365,10 +369,10 @@ export class Scenes {
       for (const [b, d] of nb) if (d < 230) { ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); edges.push([a, b]); }
     }
     ctx.stroke();
-    if (edges.length && Math.random() < 0.25 * this.light) this.pulses.push({ e: edges[(Math.random() * edges.length) | 0], k: 0 });
+    if (edges.length && Math.random() < 0.25 * this.light * this.step) this.pulses.push({ e: edges[(Math.random() * edges.length) | 0], k: 0 });
     for (let i = this.pulses.length - 1; i >= 0; i--) {
       const p = this.pulses[i];
-      p.k += 0.025;
+      p.k += 0.025 * this.step;
       if (p.k > 1) { this.pulses.splice(i, 1); continue; }
       const [a, b] = p.e;
       ctx.fillStyle = rgba(C.acc, (1 - p.k) * st.a);
@@ -419,7 +423,8 @@ export class Scenes {
       const lift = Math.max(0, 1 - Math.hypot(cx - M.px, cy - M.py) / 260);
       for (let k = 1; k <= n; k++) {
         const r = k * 22 * (1 + lift * 0.12);
-        ctx.strokeStyle = rgba(k % 5 === 0 ? C.pale : C.mid, (k % 5 === 0 ? 0.6 : 0.35) * st.a);
+        // kept faint: the journey section draws its own route over this map
+        ctx.strokeStyle = rgba(k % 5 === 0 ? C.pale : C.mid, (k % 5 === 0 ? 0.3 : 0.16) * st.a);
         ctx.beginPath();
         for (let a = 0; a <= 6.3; a += 0.12) {
           const rr = r * (1 + (N(Math.cos(a) * 1.3 + px * 9, Math.sin(a) * 1.3 + k * 0.18) - 0.5) * 0.55);
@@ -429,7 +434,7 @@ export class Scenes {
         ctx.closePath();
         ctx.stroke();
       }
-      ctx.fillStyle = rgba(C.pale, 0.7 * st.a);
+      ctx.fillStyle = rgba(C.pale, 0.4 * st.a);
       ctx.fillText("△ " + (400 + n * 37) + " m", cx + 6, cy - 4);
     }
   }
@@ -469,7 +474,7 @@ export class Scenes {
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, W, H);
     for (const m of this.motes) {
-      m.y -= m.v * 0.0012;
+      m.y -= m.v * 0.0012 * this.step;
       if (m.y < 0) m.y = 1;
       const x = m.x * W + M.x * -30 * m.s, y = top - m.y * H * 0.9;
       const inB = Math.exp(-(((x - cx) / (W * 0.25)) ** 2));

@@ -11,10 +11,10 @@ export default function NotFound() {
         <h1 className="display text-[clamp(2.5rem,6vw,5rem)]">No sheet here.</h1>
         <p className="measure mt-5 text-soft">This page doesn't exist. It may have moved when the site was redrawn.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/" className="btn btn-accent">
+          <Link to="/" viewTransition className="btn btn-accent">
             Go to the home page
           </Link>
-          <Link to="/projects" className="btn">
+          <Link to="/projects" viewTransition className="btn">
             See all projects
           </Link>
         </div>

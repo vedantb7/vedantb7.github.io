@@ -2,8 +2,7 @@ import { forwardRef } from "react";
 import { SITE } from "../data/site";
 
 /**
- * Isometric four-layer drawing. Layer groups carry class "layer" and data-i (0 = top);
- * leaders and labels carry "leader" / "label" so the hero timeline can scrub them.
+ * Isometric four-layer drawing. Layer groups carry class "layer" and data-i (0 = top).
  */
 
 const CX = 300;
@@ -136,21 +135,6 @@ const Assembly = forwardRef<SVGSVGElement, Props>(function Assembly({ exploded, 
             <path d={rightFace} className="fill-raise" />
             <path d={top} className="fill-bg" />
             <Motif i={i} />
-            <g className="leader" data-i={i} opacity={exploded ? 1 : 0}>
-              <path d={`M${rx + 6} ${ry} L${rx + 90} ${ry - 34} H${rx + 118}`} strokeWidth={0.9} />
-              <circle cx={rx + 6} cy={ry} r={2.5} className="fill-accent" stroke="none" />
-            </g>
-            <g className="label" data-i={i} stroke="none" opacity={exploded ? 1 : 0}>
-              <text x={rx + 128} y={ry - 30}>
-                <tspan className="asm-num fill-accent lettering">{4 - i}</tspan>
-                <tspan className="asm-name fill-ink lettering" fontWeight={700} dx="0.45em">
-                  {layer.name}
-                </tspan>
-              </text>
-              <text x={rx + 154} y={ry - 4} className="asm-detail fill-soft">
-                {layer.detail}
-              </text>
-            </g>
           </g>
         );
       })}
