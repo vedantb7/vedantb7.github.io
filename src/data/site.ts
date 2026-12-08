@@ -23,14 +23,14 @@ export const SITE = {
     },
     {
       name: "Security",
-      detail: "Burp Suite, Ghidra, Nmap",
-      skills: ["Burp Suite", "Ghidra", "Nmap", "Wireshark", "Metasploit", "Kali Linux"],
+      detail: "Burp Suite, Nmap, Wireshark",
+      skills: ["Burp Suite", "Nmap", "Wireshark", "Metasploit", "Kali Linux"],
       projects: ["phishingshield", "zerovpn", "kyt"],
     },
     {
       name: "Network",
-      detail: "TUN, NAT, Socket.io",
-      skills: ["TUN interfaces", "NAT", "Packet forwarding", "Socket.io", "Wireshark"],
+      detail: "TUN, NAT, Wireshark",
+      skills: ["TUN interfaces", "NAT", "Packet forwarding", "Wireshark"],
       projects: ["zerovpn", "trado"],
     },
     {

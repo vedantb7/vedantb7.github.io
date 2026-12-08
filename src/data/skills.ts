@@ -14,8 +14,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "SQL", usedIn: ["freshwash"] },
       { name: "HTML", usedIn: ["trado", "urlx", "passop", "urtodo"] },
       { name: "CSS", usedIn: ["passop", "urtodo"] },
-      { name: "TypeScript" },
-      { name: "Rust", usedIn: ["kyt"] },
     ],
   },
   {
