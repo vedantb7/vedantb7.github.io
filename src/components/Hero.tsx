@@ -43,7 +43,7 @@ export default function Hero() {
         tl.fromTo(g, { y: ASSEMBLED[i] }, { y: EXPLODED[i], duration: 1 }, 0);
       });
       tl.to(".hero-cue", { opacity: 0, duration: 0.2 }, 0);
-      tl.fromTo(".layer-name", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.65);
+      tl.fromTo(".layer-name", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.15); // names arrive while the plates separate
       tl.to(".hero-copy", { yPercent: -18, duration: 1 }, 0);
       tl.to({}, { duration: 0.25 }); // hold the exploded view before release
 
