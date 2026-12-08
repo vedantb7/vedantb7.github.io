@@ -457,15 +457,15 @@ table {
 .layer.is-selected path:not(.fill-raise) {
   stroke: var(--accent);
 }
-/* layer names: phones only; desktop shows the plates unlabelled */
+/* layer names beside each slab, faded in by the hero as it explodes */
 .layer-name {
   font-family: var(--font-sans);
   font-stretch: 125%;
   font-weight: 700;
-  font-size: 46px;
+  font-size: 46px; /* svg units: the drawing is about 0.4x on phones */
 }
 @media (min-width: 768px) {
-  .layer-name { display: none; }
+  .layer-name { font-size: 28px; }
 }
 
 /* Station cursor (desktop): accent dot on the pointer, a trailing ring that opens over links */

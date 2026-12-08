@@ -3,7 +3,7 @@ import { SITE } from "../data/site";
 
 /**
  * Isometric four-layer drawing. Layer groups carry class "layer" and data-i (0 = top).
- * On phones each layer also shows its name (".layer-name"), faded in by the hero as it explodes.
+ * Each layer also shows its name (".layer-name"), faded in by the hero as it explodes.
  */
 
 const CX = 300;
@@ -136,7 +136,7 @@ const Assembly = forwardRef<SVGSVGElement, Props>(function Assembly({ exploded, 
             <path d={rightFace} className="fill-raise" />
             <path d={top} className="fill-bg" />
             <Motif i={i} />
-            {/* phones only: name the layer beside its slab once it is pulled out */}
+            {/* name the layer beside its slab once it is pulled out */}
             <g className="layer-name" aria-hidden="true">
               <path d={`M${rx + 12} ${ry} H${rx + 40}`} strokeWidth={1.3} />
               <text x={rx + 54} y={ry + 15} stroke="none" fill="currentColor">
