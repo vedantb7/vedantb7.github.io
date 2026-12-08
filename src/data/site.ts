@@ -15,9 +15,29 @@ export const SITE = {
   quote: "Our lives are not defined by any one action. Our lives are the sum of our choices.",
   /** The four layers of the hero drawing, top to bottom. */
   layers: [
-    { name: "Web", detail: "React, Node.js, Next.js" },
-    { name: "Security", detail: "Burp Suite, Ghidra, Nmap" },
-    { name: "Networks", detail: "TUN, NAT, Socket.io" },
-    { name: "Systems", detail: "C/C++, Rust, Linux" },
+    {
+      name: "Web",
+      detail: "React, Node.js, Next.js",
+      skills: ["React", "Node.js", "Next.js", "JavaScript", "HTML", "CSS", "MongoDB", "Vercel"],
+      projects: ["trado", "urlx", "passop", "urtodo"],
+    },
+    {
+      name: "Security",
+      detail: "Burp Suite, Ghidra, Nmap",
+      skills: ["Burp Suite", "Ghidra", "Nmap", "Wireshark", "Metasploit", "Kali Linux"],
+      projects: ["phishingshield", "zerovpn", "kyt"],
+    },
+    {
+      name: "Networks",
+      detail: "TUN, NAT, Socket.io",
+      skills: ["TUN interfaces", "NAT", "Packet forwarding", "Socket.io", "Wireshark"],
+      projects: ["zerovpn", "trado"],
+    },
+    {
+      name: "Systems",
+      detail: "C/C++, Rust, Linux",
+      skills: ["C/C++", "Rust", "Linux", "SQL"],
+      projects: ["zerovpn", "kyt", "freshwash"],
+    },
   ],
 } as const;

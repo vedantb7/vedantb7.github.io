@@ -5,15 +5,18 @@ import { RouterProvider } from "react-router/dom";
 import "./styles/global.css";
 import Nav from "./components/Nav";
 import ContourField from "./components/ContourField";
+import SceneField from "./components/SceneField";
 import GlowCursor from "./components/GlowCursor";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import ProjectPage from "./pages/ProjectPage";
 import NotFound from "./pages/NotFound";
 import { ScrollTrigger, scrollToTarget, startSmoothScroll } from "./lib/motion";
+import { useInteractions } from "./lib/interactions";
 
 function Layout() {
   const { pathname, hash } = useLocation();
+  useInteractions(pathname);
 
   useEffect(() => {
     startSmoothScroll();
@@ -31,7 +34,7 @@ function Layout() {
 
   return (
     <>
-      <ContourField />
+      {pathname === "/" ? <SceneField key="scenes" /> : <ContourField key="contours" />}
       <GlowCursor />
       <Nav />
       <Outlet />

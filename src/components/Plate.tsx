@@ -19,6 +19,8 @@ export default function Plate({ project, fig, priority = false }: { project: Pro
               style={{ viewTransitionName: `shot-${project.slug}` }}
             />
           </div>
+          <span aria-hidden="true" className="plate-sheen" />
+          <span aria-hidden="true" className="plate-glow" />
         </div>
         <div className="mt-5 flex items-start justify-between gap-4">
           <h3 className="lettering text-[clamp(1.4rem,2.2vw,1.9rem)] font-bold leading-tight group-hover:underline">{project.title}</h3>

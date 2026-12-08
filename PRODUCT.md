@@ -29,7 +29,7 @@ A developer who builds across the stack and also understands how systems break: 
 - Data lives in typed data files (projects, skills, timeline) so adding a project is a data edit only. More projects will be added over time.
 - Project descriptions become structured fields (summary, features list, results list, tags, links) instead of emoji-bulleted template strings.
 - Dark theme by default; a toggle switches to light and the choice is remembered.
-- Contact is an inline section (copy email, open mail app, GitHub, LinkedIn), not a modal.
+- Contact is an inline section, not a modal: the "Get in touch" heading and three icon links (email, GitHub, LinkedIn).
 - No preloader. Custom cursor only as a subtle desktop-only glow.
 - Keep SEO: canonical URL, JSON-LD Person/WebSite, sitemap.xml, robots.txt; update sitemap for new routes.
 - Out of scope: blog, resume download, certifications/achievements block, status line.

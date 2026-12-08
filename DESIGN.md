@@ -167,9 +167,9 @@ Tables use tabular numerals; item numbers are zero-padded (01, 02).
 
 ## Layout
 
-The sheet is a centred 1440px container with 20px side gutters on phones and 40px from 768px up. Home sections are two-column asymmetric grids on desktop using fractional splits (5/7 hero, 7/5 about, 4/8 skills and journey, 7/4 project detail) and collapse to one column below 768px. Vertical travel is generous: sections pad 96px, 128-144px on desktop; plates stack 80px apart with a 64px column gap.
+The sheet is a centred 1440px container with 20px side gutters on phones and 40px from 768px up. Home sections are two-column asymmetric grids on desktop using fractional splits (5/7 hero, 7/5 about, skills and journey full width, 7/4 project detail) and collapse to one column below 768px. Vertical travel is generous: sections pad 96px, 128-144px on desktop; plates stack 80px apart with a 64px column gap.
 
-Featured plates run in two columns that travel at different scroll speeds on desktop, the right column starting 160px lower. Section intros on the skills and journey sheets are sticky at 112px from the top while the list scrolls past. The hero is a full small-viewport-height sheet (min 640px), pinned for 130% of a viewport while the assembly explodes.
+Featured plates run in two columns that travel at different scroll speeds on desktop, the right column starting 160px lower. The journey sheet pins under the nav while its route draws. The hero is a full small-viewport-height sheet (min 640px), pinned for 130% of a viewport while the assembly explodes.
 
 On phones the assembly sits above the name, its labels enlarge (numbers and names to 46 SVG units) and the layer detail lines are dropped; the cursor-driven effects are off.
 
@@ -192,7 +192,8 @@ Square corners throughout: buttons, plate frames, title blocks, tables, the foot
 ### Buttons
 Drafted, rectangular, and quiet until touched.
 - **Shape:** square (0 radius), 1px border, expanded label type at 0.95rem, 500.
-- **Primary (accent):** survey-yellow fill and border, accent-ink text, padding 0.7em 1.3em. One per view at most: "See the work", "Copy email", "Open live site".
+- **Social (contact):** 64px circles (76px from 768px) with a 24-28px icon, ground fill and ink border; hover or focus fills accent with accent-ink icon. Labelled by aria-label and title only.
+- **Primary (accent):** survey-yellow fill and border, accent-ink text, padding 0.7em 1.3em. One per view at most: "See the work", "Open live site".
 - **Primary hover:** fill drops out, leaving a yellow outline and yellow text.
 - **Outline:** transparent with an ink border and ink text. Hover inverts to an ink fill with ground-colour text. Used for secondary routes (Explore all projects, Email, GitHub, LinkedIn, Back to all projects at a compact size).
 - **Transitions:** 0.3s on background and colour with the expo-out easing.
@@ -212,17 +213,23 @@ A project drawn as a plate: a 1px ink frame with a 10px inset around a 3:2 image
 ### Title Blocks
 The project detail spec sheet and the footer use the drafting title block: a grid of cells ruled with ink at 35%, keys in soft ink in a 7.5rem column, values in ink with the first value in expanded bold. The footer block reads name, "Sheet: <page>", year and links. On desktop the detail title block is sticky beside the copy.
 
-### Bill of Materials
-Skills render as a real table: ink-ruled header, item numbers zero-padded in soft ink, group heads in expanded bold, 18% hairlines between rows. Row hover washes the row with accent at 8% and turns the item number accent. "Used in" cells link to projects or show a dash.
+### Skills
+Skills render as chip rows: one row per group (Programming, Tools, Security) under an ink rule, the group name in accent lettering on the left, skills as outlined pill chips that fill accent and lift 2px on hover. Skills are independent of projects: no "used in" links.
 
 ### Traverse
-The journey is a survey traverse: a dash-dot axis at 40% opacity with a 2px accent line that scrubs its length with scroll, and triangular station markers (accent stroke, ground fill, centre dot) that sharpen from 30% to full as they enter. Station text never fades; only the markers do.
+The journey is a switchback route across the full sheet width: it runs left to right through a row of checkpoints, makes a rounded U-turn at the edge, runs right to left through the next row, and so on (4 checkpoints a row from 1024px, 3 from 600px, 2 on phones). Each checkpoint is a transit-style stop: a 15px ring on ground fill with a centre dot, with its date and activity centred under it. A 1px contour-strong route shows the whole path; a 2px accent line draws along it with scroll. When the line reaches a checkpoint its ring and dot turn accent; the current stop gets a faint accent fill, a larger dot and a soft pulse ring (none under reduced motion); its text goes from soft ink to full ink, and a large accent year (Archivo expanded bold) rolls to that checkpoint's year beside an "07 of 12" progress bar. On screens at least 768px wide where the drawing fits, the section pins under the nav for 140% of a viewport while the route draws; otherwise it draws against a reading line at 70% of the viewport. Under reduced motion the route is drawn in full. Upcoming text stays readable in soft ink.
 
 ### Navigation
 A 64px bar: VB mark in expanded bold at left; section links at 0.95rem with underline on hover; "All projects" underlined when active; on phones a single "Projects" link. The theme toggle is a 40px circle with an ink ring at 35% that turns accent on hover, showing a moon on the dark sheet and a sun on the light sheet. Transparent over the hero; after 24px of scroll it gains the hairline and translucent wash.
 
+### Scene Field (home page background)
+On the home page the background is a fixed canvas with one drawn scene per section, all in the same line-drawing vocabulary: the hero shows drafting fragments (dimension lines, section marks, isometric blocks) drifting in three parallax layers and pushing away from the pointer; Work is a cipher tunnel whose frames are hex characters that decrypt to the project names around the pointer, with accent packets flying out (a click sends a burst); About is six ridgelines with drifting fog and a hatched moon; Skills is a triangulation network with accent pulses and a bearing-and-distance readout to the nearest station (a click fixes a station); Journey is a topographic map (the section draws its own route); Contact is first light, rays rising over a wireframe planet horizon and leaning toward the pointer. Over the last 30% of each section the current scene sinks and fades while the next rises, so backgrounds hand over with depth. Phones get fewer elements and about 25fps; under reduced motion the scenes are still frames redrawn on scroll, crossfading without the slide. Source: `src/lib/scenes.ts`, `src/components/SceneField.tsx`.
+
+### Interactions
+Section titles arrive as hex glyphs and resolve left to right once when they enter (and again on hover); the real text stays in `aria-label`. Project plates tilt up to 8° toward a fine pointer with a soft sheen, and an accent glow travels along the border under the pointer. Buttons pull a few pixels toward the pointer and carry an accent spotlight inside. Each hero layer is a button: selecting it highlights the slab and opens a panel with that layer's skills and the projects that use it (Escape or Close dismisses it). All pointer effects are off on touch and under reduced motion. Source: `src/lib/interactions.ts`.
+
 ### Contour Field and Assembly (signature)
-The contour field is a fixed canvas behind every page: value noise traced with marching squares into 15 levels, every fifth an index contour, capped at about 30fps and 1.5x pixel ratio, coarser cells on phones. It drifts slowly, shifts elevation with scroll and swells under a fine pointer. The hero assembly is an isometric four-slab drawing on a dash-dot axis, each slab with a line motif, one accent stroke, a leader with an accent dot and a numbered label; the whole drawing tilts a few degrees toward a fine pointer.
+The contour field is a fixed canvas behind every page except home: value noise traced with marching squares into 15 levels, every fifth an index contour, capped at about 30fps and 1.5x pixel ratio, coarser cells on phones. It drifts slowly, shifts elevation with scroll and swells under a fine pointer. The hero assembly is an isometric four-slab drawing on a dash-dot axis, each slab with a line motif, one accent stroke, a leader with an accent dot and a numbered label; the whole drawing tilts a few degrees toward a fine pointer.
 
 ### Motion
 Lenis smooth scroll shares GSAP's ticker with ScrollTrigger. Scroll-linked effects use scrub so they reverse with scroll. State transitions use `cubic-bezier(0.16, 1, 0.3, 1)` at 0.25-0.7s. Under `prefers-reduced-motion` there is no smooth scroll, no pinning or parallax, the assembly renders already exploded with leaders and labels visible, the contours are drawn once and stay still, the scroll cue is hidden and CSS transitions collapse to 0.01ms.

@@ -1,6 +1,8 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import Assembly, { ASSEMBLED, EXPLODED } from "./Assembly";
 import { SITE } from "../data/site";
+import { findProject } from "../data/projects";
 import { finePointer, gsap, prefersReducedMotion, scrollToTarget } from "../lib/motion";
 
 /**
@@ -12,6 +14,15 @@ export default function Hero() {
   const tilt = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const still = prefersReducedMotion();
+  const [sel, setSel] = useState<number | null>(null);
+  const layer = sel === null ? null : SITE.layers[sel];
+
+  useEffect(() => {
+    if (sel === null) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSel(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sel]);
 
   useLayoutEffect(() => {
     if (still) return;
@@ -61,8 +72,45 @@ export default function Hero() {
       <div className="mx-auto grid h-full max-w-[1440px] grid-cols-1 grid-rows-[1fr_auto] px-5 pt-20 pb-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:grid-rows-1 md:px-10 md:pb-12">
         <div className="relative order-1 min-h-0 [perspective:1400px] md:order-2">
           <div ref={tilt} className="h-full w-full will-change-transform">
-            <Assembly ref={svg} exploded={still} />
+            <Assembly ref={svg} exploded={still} selected={sel} onSelect={(i) => setSel((s) => (s === i ? null : i))} />
           </div>
+          {layer && (
+            <aside
+              aria-label={`${layer.name} layer`}
+              aria-live="polite"
+              className="layer-panel absolute right-0 bottom-4 z-10 w-[min(340px,100%)] border border-ink bg-bg/90 p-5 backdrop-blur-sm"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <p className="lettering text-lg font-bold">
+                  <span className="text-accent">{4 - sel!}</span>&ensp;{layer.name}
+                </p>
+                <button type="button" className="text-sm text-soft underline-offset-4 hover:underline" onClick={() => setSel(null)}>
+                  Close
+                </button>
+              </div>
+              <p className="mt-3 text-sm text-soft">Skills</p>
+              <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                {layer.skills.map((s) => (
+                  <li key={s} className="chip cursor-default">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-soft">Projects</p>
+              <ul className="mt-1.5 space-y-1">
+                {layer.projects.map((slug) => {
+                  const p = findProject(slug);
+                  return p ? (
+                    <li key={slug}>
+                      <Link to={`/projects/${slug}`} viewTransition className="lettering underline-offset-4 hover:text-accent hover:underline">
+                        {p.title}
+                      </Link>
+                    </li>
+                  ) : null;
+                })}
+              </ul>
+            </aside>
+          )}
         </div>
         <div className="hero-copy order-2 flex flex-col justify-end md:order-1 md:pb-6">
           <h1 className="display text-[clamp(2.75rem,7.4vw,6rem)]">

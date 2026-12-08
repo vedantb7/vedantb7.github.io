@@ -12,6 +12,8 @@
   --contour-strong: #2e5479;
   --accent: #e8b44a;
   --accent-ink: #0d1b2a;
+  --scene-mid: #4a7bab;
+  --scene-pale: #7fa6cc;
   color-scheme: dark;
 }
 [data-theme="light"] {
@@ -23,6 +25,8 @@
   --contour-strong: #a9bfd2;
   --accent: #8a5a12;
   --accent-ink: #edf2f6;
+  --scene-mid: #8fa9c2;
+  --scene-pale: #5d7d9c;
   color-scheme: light;
 }
 
@@ -117,6 +121,31 @@ table {
   position: relative;
   border: 1px solid var(--ink);
   padding: 10px;
+  transform-style: preserve-3d;
+}
+/* cursor-tracking border glow and sheen (positions set by lib/interactions.ts) */
+.plate-glow,
+.plate-sheen {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out-expo);
+}
+.plate-glow {
+  inset: -1px;
+  padding: 1px;
+  background: radial-gradient(180px circle at var(--gx, 50%) var(--gy, 50%), var(--accent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.plate-sheen {
+  inset: 10px;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--ink) 16%, transparent), transparent 45%);
+}
+.is-lit > .plate-glow,
+.is-lit > .plate-sheen {
+  opacity: 1;
 }
 /* registration ticks on each corner */
 .plate-frame::before,
@@ -168,6 +197,128 @@ table {
   border-color: var(--accent);
   color: var(--accent-ink);
 }
+.skill-row {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.skill-chip {
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 999px;
+  padding: 0.4em 1.05em;
+  font-size: 1rem;
+  line-height: 1.3;
+  background-color: var(--bg);
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s, transform 0.3s var(--ease-out-expo);
+}
+.skill-chip:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-chip:hover { transform: none; }
+}
+/* Journey: winding route, checkpoints are transit-style stops */
+.route-mark {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+.route-mark svg {
+  display: block;
+  overflow: visible;
+}
+.route-ring {
+  fill: var(--bg);
+  stroke: var(--contour-strong);
+  stroke-width: 1.5;
+  transition: stroke 0.35s, fill 0.35s;
+}
+.route-dot {
+  fill: var(--contour-strong);
+  transform-origin: 10px 10px;
+  transition: fill 0.35s, transform 0.5s var(--ease-out-expo);
+}
+.route-st.is-done .route-ring,
+.route-st.is-on .route-ring {
+  stroke: var(--accent);
+}
+.route-st.is-done .route-dot,
+.route-st.is-on .route-dot {
+  fill: var(--accent);
+}
+.route-st.is-on .route-ring {
+  fill: color-mix(in srgb, var(--accent) 18%, var(--bg));
+}
+.route-st.is-on .route-dot {
+  transform: scale(1.35);
+}
+.route-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.route-st.is-on .route-mark::after {
+  animation: route-pulse 1.8s var(--ease-out-expo) infinite;
+}
+@keyframes route-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.3); opacity: 0; }
+}
+.route-act {
+  color: var(--ink-soft);
+  transition: color 0.35s;
+}
+.route-st.is-done .route-act,
+.route-st.is-on .route-act {
+  color: var(--ink);
+}
+.year-roll {
+  height: 0.9em;
+  overflow: hidden;
+  line-height: 0.9;
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+.year-roll > span {
+  display: block;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+.year-roll > span > span {
+  display: block;
+  height: 0.9em;
+}
+.route-bar {
+  position: relative;
+  width: clamp(110px, 14vw, 200px);
+  max-width: 100%;
+  height: 2px;
+  background: var(--contour-strong);
+}
+.route-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent);
+  transition: width 0.4s var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-st.is-on .route-mark::after {
+    animation: none;
+  }
+  .route-ring,
+  .route-dot,
+  .route-act,
+  .year-roll > span,
+  .route-bar > span {
+    transition: none;
+  }
+}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -179,21 +330,23 @@ table {
   font-size: 0.95rem;
   text-decoration: none;
   color: var(--ink);
-  background: transparent;
+  background-color: transparent;
+  /* spotlight that follows the cursor inside the button */
+  background-image: radial-gradient(90px circle at var(--gx, -200px) var(--gy, -200px), color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%);
   cursor: pointer;
   transition: background-color 0.3s var(--ease-out-expo), color 0.3s var(--ease-out-expo), border-color 0.3s;
 }
 .btn:hover {
-  background: var(--ink);
+  background-color: var(--ink);
   color: var(--bg);
 }
 .btn-accent {
   border-color: var(--accent);
-  background: var(--accent);
+  background-color: var(--accent);
   color: var(--accent-ink);
 }
 .btn-accent:hover {
-  background: transparent;
+  background-color: transparent;
   color: var(--accent);
 }
 
@@ -213,6 +366,99 @@ table {
   mix-blend-mode: normal;
   opacity: 1;
   transform: scale(1.03);
+}
+
+/* Featured work index: rows slide in and draw an accent rule on hover */
+.idx-link {
+  position: relative;
+  transition: padding 0.5s var(--ease-out-expo);
+}
+.idx-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.6s var(--ease-out-expo);
+}
+.idx-link:hover::before,
+.idx-link:focus-visible::before {
+  width: 100%;
+}
+.idx-title {
+  transition: color 0.3s;
+}
+.idx-link:hover .idx-title,
+.idx-link:focus-visible .idx-title {
+  color: var(--accent);
+}
+@media (min-width: 768px) {
+  .idx-link:hover,
+  .idx-link:focus-visible {
+    padding-left: 18px;
+  }
+}
+
+/* About: the opening sentence decrypts word by word (driven by About.tsx).
+   Plain text by default; ciphertext only once the script arms it. */
+.about-statement {
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.6vw, 3.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.cw {
+  position: relative;
+  display: inline-block;
+}
+.cw-hi .cw-plain {
+  color: var(--accent);
+}
+.cw-cipher {
+  display: none;
+}
+.armed .cw:not(.is-plain) .cw-plain {
+  visibility: hidden;
+}
+.armed .cw:not(.is-plain) .cw-cipher {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+.armed .cw.is-front .cw-cipher {
+  color: var(--accent);
+}
+.about-quote::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin: -25px 0 23px;
+  background: var(--accent);
+}
+
+/* Hero drawing: each layer is a button that opens its skills and projects */
+.layer {
+  cursor: pointer;
+  outline: none;
+}
+.layer path {
+  transition: stroke 0.3s;
+}
+.layer:hover path:not(.fill-raise),
+.layer:focus-visible path:not(.fill-raise),
+.layer.is-selected path:not(.fill-raise) {
+  stroke: var(--accent);
+}
+.layer:focus-visible .asm-name {
+  text-decoration: underline;
 }
 
 /* Hero drawing labels: SVG units, enlarged on phones where the drawing scales down */
@@ -236,5 +482,37 @@ table {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* Contact: round icon links (inherit .btn's magnetic pull and spotlight) */
+.btn.social {
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--bg);
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s;
+}
+.btn.social svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: block;
+}
+.btn.social:hover,
+.btn.social:focus-visible {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+@media (min-width: 768px) {
+  .btn.social {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+  .btn.social svg {
+    width: 1.75rem;
+    height: 1.75rem;
   }
 }

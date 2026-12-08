@@ -88,7 +88,9 @@ function Motif({ i }: { i: number }) {
 export const ASSEMBLED = [250, 278, 306, 334];
 export const EXPLODED = [30, 210, 390, 570];
 
-const Assembly = forwardRef<SVGSVGElement, { exploded: boolean }>(function Assembly({ exploded }, ref) {
+type Props = { exploded: boolean; selected?: number | null; onSelect?: (i: number) => void };
+
+const Assembly = forwardRef<SVGSVGElement, Props>(function Assembly({ exploded, selected = null, onSelect }, ref) {
   const ys = exploded ? EXPLODED : ASSEMBLED;
   return (
     <svg
@@ -99,8 +101,8 @@ const Assembly = forwardRef<SVGSVGElement, { exploded: boolean }>(function Assem
       stroke="currentColor"
       strokeWidth={1.3}
       strokeLinejoin="round"
-      role="img"
-      aria-label={`Exploded view of four layers: ${SITE.layers.map((l) => l.name).join(", ")}`}
+      role="group"
+      aria-label={`Exploded view of four layers: ${SITE.layers.map((l) => l.name).join(", ")}. Select a layer to see its skills and projects.`}
     >
       <defs>
         <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -113,7 +115,23 @@ const Assembly = forwardRef<SVGSVGElement, { exploded: boolean }>(function Assem
       {[3, 2, 1, 0].map((i) => {
         const layer = SITE.layers[i];
         return (
-          <g key={i} className="layer" data-i={i} transform={`translate(0 ${ys[i]})`}>
+          <g
+            key={i}
+            className={`layer${selected === i ? " is-selected" : ""}`}
+            data-i={i}
+            transform={`translate(0 ${ys[i]})`}
+            role="button"
+            tabIndex={0}
+            aria-pressed={selected === i}
+            aria-label={`${layer.name} layer: show its skills and projects`}
+            onClick={() => onSelect?.(i)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelect?.(i);
+              }
+            }}
+          >
             <path d={leftFace} className="fill-raise" />
             <path d={rightFace} className="fill-raise" />
             <path d={top} className="fill-bg" />
